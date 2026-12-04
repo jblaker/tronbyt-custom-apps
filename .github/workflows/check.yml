@@ -1,0 +1,40 @@
+name: Build and Test
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - "**"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup build agent
+        run: ./.github/scripts/setup.sh
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: pip install PyYAML
+
+      - name: Validate manifest categories
+        run: python3 .github/scripts/check-categories.py
+
+      # Few enough apps here to check them all on every run, so there is no
+      # need for upstream's changed-apps-only target detection.
+      - name: Check all apps
+        run: |
+          TARGETS="$(find apps -mindepth 1 -maxdepth 1 -type d | sort | tr '\n' ' ')" \
+            ./.github/scripts/check-apps.sh
