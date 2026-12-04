@@ -1,0 +1,3198 @@
+{
+  "title": "Two Day Trivia",
+  "description": "History from May 21 and September 7: events, births, deaths, and the No. 1 song, movie, book and TV show for each year from 1965 to 2026.",
+  "generated": "2026-11-04",
+  "kinds": {
+    "event": "Something that happened on this date",
+    "born": "A famous person born on this date",
+    "died": "A famous person who died on this date",
+    "song": "Billboard Hot 100 No. 1 for the chart week containing this date",
+    "movie": "No. 1 film at the U.S. box office for the week containing this date",
+    "book": "No. 1 on The New York Times fiction best-seller list in effect on this date",
+    "tv": "Top-rated U.S. TV show of the season ending around May 21 (or just ended by Sep 7)"
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/May_21",
+    "https://en.wikipedia.org/wiki/September_7",
+    "Wikipedia: List of Billboard Hot 100 number ones of <year>",
+    "Wikipedia: List of <year> box office number-one films in the United States",
+    "Wikipedia: List of The New York Times number-one books of <year>",
+    "Wikipedia: Top-rated United States television programs of <season> (through 2018-19); NBC Sports / Nielsen season results for 2019-20 onward"
+  ],
+  "dates": {
+    "may21": {
+      "month": 5,
+      "day": 21,
+      "label": "May 21",
+      "facts": [
+        {
+          "year": 996,
+          "kind": "event",
+          "text": "Sixteen-year-old Otto III is crowned Holy Roman Emperor."
+        },
+        {
+          "year": 1471,
+          "kind": "born",
+          "text": "Albrecht Durer, master of Renaissance painting and engraving, is born in Nuremberg."
+        },
+        {
+          "year": 1502,
+          "kind": "event",
+          "text": "Portuguese navigator Joao da Nova discovers the remote Atlantic island of Saint Helena."
+        },
+        {
+          "year": 1527,
+          "kind": "born",
+          "text": "Philip II, the king who sent the Spanish Armada against England, is born."
+        },
+        {
+          "year": 1542,
+          "kind": "died",
+          "text": "Explorer Hernando de Soto dies on the banks of the Mississippi River."
+        },
+        {
+          "year": 1674,
+          "kind": "event",
+          "text": "Polish nobles elect war hero John Sobieski as King of Poland."
+        },
+        {
+          "year": 1688,
+          "kind": "born",
+          "text": "Alexander Pope, the poet who wrote \"to err is human, to forgive divine\", is born."
+        },
+        {
+          "year": 1703,
+          "kind": "event",
+          "text": "Daniel Defoe is jailed for seditious libel, years before he writes Robinson Crusoe."
+        },
+        {
+          "year": 1780,
+          "kind": "born",
+          "text": "Elizabeth Fry, the prison reformer once pictured on England's 5 pound note, is born."
+        },
+        {
+          "year": 1792,
+          "kind": "born",
+          "text": "Gaspard-Gustave de Coriolis, namesake of the Coriolis effect, is born in Paris."
+        },
+        {
+          "year": 1799,
+          "kind": "event",
+          "text": "Napoleon gives up his two-month siege of Acre, a turning point in his Egypt campaign."
+        },
+        {
+          "year": 1799,
+          "kind": "born",
+          "text": "Mary Anning, the pioneering fossil hunter of England's Jurassic Coast, is born."
+        },
+        {
+          "year": 1809,
+          "kind": "event",
+          "text": "The Battle of Aspern-Essling begins, soon handing Napoleon his first major defeat in a decade."
+        },
+        {
+          "year": 1832,
+          "kind": "event",
+          "text": "The first Democratic National Convention opens in Baltimore, Maryland."
+        },
+        {
+          "year": 1844,
+          "kind": "born",
+          "text": "Henri Rousseau, the self-taught painter of dreamlike jungles, is born in France."
+        },
+        {
+          "year": 1850,
+          "kind": "born",
+          "text": "Giuseppe Mercalli, whose scale measures how strongly earthquakes are felt, is born."
+        },
+        {
+          "year": 1851,
+          "kind": "event",
+          "text": "Colombia abolishes slavery."
+        },
+        {
+          "year": 1860,
+          "kind": "born",
+          "text": "Willem Einthoven, inventor of the electrocardiogram (ECG), is born."
+        },
+        {
+          "year": 1863,
+          "kind": "event",
+          "text": "The Seventh-day Adventist Church is formally organized in Battle Creek, Michigan."
+        },
+        {
+          "year": 1864,
+          "kind": "event",
+          "text": "The Ionian Islands, including Corfu, are reunited with Greece."
+        },
+        {
+          "year": 1871,
+          "kind": "event",
+          "text": "Europe's first mountain rack railway opens on Mount Rigi in Switzerland."
+        },
+        {
+          "year": 1873,
+          "kind": "born",
+          "text": "Hans Berger, the inventor of the EEG brainwave recording, is born in Germany."
+        },
+        {
+          "year": 1881,
+          "kind": "event",
+          "text": "Clara Barton founds the American Red Cross."
+        },
+        {
+          "year": 1894,
+          "kind": "event",
+          "text": "Queen Victoria officially opens the Manchester Ship Canal."
+        },
+        {
+          "year": 1898,
+          "kind": "born",
+          "text": "Armand Hammer, the oil tycoon behind Occidental Petroleum, is born in New York City."
+        },
+        {
+          "year": 1902,
+          "kind": "born",
+          "text": "Marcel Breuer, Bauhaus designer of the tubular steel Wassily chair, is born."
+        },
+        {
+          "year": 1904,
+          "kind": "event",
+          "text": "FIFA, the world governing body of soccer, is founded in Paris."
+        },
+        {
+          "year": 1904,
+          "kind": "born",
+          "text": "Fats Waller, jazz pianist and composer of \"Ain't Misbehavin'\", is born in New York City."
+        },
+        {
+          "year": 1911,
+          "kind": "event",
+          "text": "The Treaty of Ciudad Juarez ends the first phase of the Mexican Revolution."
+        },
+        {
+          "year": 1916,
+          "kind": "event",
+          "text": "Britain sets its clocks forward for the first time as British Summer Time begins."
+        },
+        {
+          "year": 1916,
+          "kind": "born",
+          "text": "Harold Robbins, best-selling author of The Carpetbaggers, is born in New York City."
+        },
+        {
+          "year": 1917,
+          "kind": "event",
+          "text": "The Imperial War Graves Commission is founded to care for the graves of WWI soldiers."
+        },
+        {
+          "year": 1917,
+          "kind": "event",
+          "text": "The Great Atlanta Fire burns 300 acres and destroys nearly 2,000 homes."
+        },
+        {
+          "year": 1917,
+          "kind": "born",
+          "text": "Raymond Burr, TV's Perry Mason and Ironside, is born in British Columbia."
+        },
+        {
+          "year": 1921,
+          "kind": "born",
+          "text": "Andrei Sakharov, Soviet physicist and Nobel Peace Prize winner, is born in Moscow."
+        },
+        {
+          "year": 1921,
+          "kind": "born",
+          "text": "Sandy Douglas, who made OXO, one of the first video games, is born in England."
+        },
+        {
+          "year": 1925,
+          "kind": "event",
+          "text": "Busoni's opera Doktor Faust, left unfinished at his death, premieres in Dresden."
+        },
+        {
+          "year": 1927,
+          "kind": "event",
+          "text": "Charles Lindbergh lands in Paris after the first solo nonstop flight across the Atlantic."
+        },
+        {
+          "year": 1932,
+          "kind": "event",
+          "text": "Amelia Earhart lands in a Northern Ireland pasture, the first woman to fly solo across the Atlantic."
+        },
+        {
+          "year": 1934,
+          "kind": "event",
+          "text": "Oskaloosa, Iowa, becomes the first U.S. town to fingerprint all of its citizens."
+        },
+        {
+          "year": 1935,
+          "kind": "died",
+          "text": "Jane Addams, the first American woman to win the Nobel Peace Prize, dies in Chicago."
+        },
+        {
+          "year": 1937,
+          "kind": "event",
+          "text": "The Soviet station North Pole-1 becomes the first research camp on drifting Arctic ice."
+        },
+        {
+          "year": 1939,
+          "kind": "event",
+          "text": "King George VI unveils the Canadian National War Memorial in Ottawa."
+        },
+        {
+          "year": 1941,
+          "kind": "born",
+          "text": "Ronald Isley, lead singer of The Isley Brothers, is born in Cincinnati."
+        },
+        {
+          "year": 1945,
+          "kind": "event",
+          "text": "Humphrey Bogart marries Lauren Bacall, his co-star in To Have and Have Not."
+        },
+        {
+          "year": 1948,
+          "kind": "born",
+          "text": "Leo Sayer, the singer of \"You Make Me Feel Like Dancing\", is born in England."
+        },
+        {
+          "year": 1951,
+          "kind": "event",
+          "text": "The Ninth Street Show opens in New York, a coming-out party for abstract expressionism."
+        },
+        {
+          "year": 1951,
+          "kind": "born",
+          "text": "Al Franken, comedian, writer and U.S. Senator, is born in New York City."
+        },
+        {
+          "year": 1952,
+          "kind": "born",
+          "text": "Mr. T, star of The A-Team and Rocky III, is born in Chicago."
+        },
+        {
+          "year": 1957,
+          "kind": "born",
+          "text": "Judge Reinhold, actor in Fast Times at Ridgemont High and Beverly Hills Cop, is born."
+        },
+        {
+          "year": 1965,
+          "kind": "song",
+          "text": "\"Ticket to Ride\" by The Beatles is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1965,
+          "kind": "movie",
+          "text": "The Sound of Music is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1965,
+          "kind": "book",
+          "text": "Up the Down Staircase by Bel Kaufman is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1965,
+          "kind": "tv",
+          "text": "Bonanza on NBC is finishing the 1964-65 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1966,
+          "kind": "born",
+          "text": "Lisa Edelstein, Dr. Cuddy on the TV series House, is born in New Jersey."
+        },
+        {
+          "year": 1966,
+          "kind": "song",
+          "text": "\"Monday, Monday\" by The Mamas & the Papas is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1966,
+          "kind": "movie",
+          "text": "The Sound of Music is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1966,
+          "kind": "book",
+          "text": "Valley of the Dolls by Jacqueline Susann is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1966,
+          "kind": "tv",
+          "text": "Bonanza on NBC is finishing the 1965-66 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1967,
+          "kind": "song",
+          "text": "\"Groovin'\" by The Young Rascals is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1967,
+          "kind": "movie",
+          "text": "Casino Royale is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1967,
+          "kind": "book",
+          "text": "The Arrangement by Elia Kazan is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1967,
+          "kind": "tv",
+          "text": "Bonanza on NBC is finishing the 1966-67 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1968,
+          "kind": "song",
+          "text": "\"Tighten Up\" by Archie Bell & the Drells is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1968,
+          "kind": "movie",
+          "text": "The Graduate is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1968,
+          "kind": "book",
+          "text": "Airport by Arthur Hailey is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1968,
+          "kind": "tv",
+          "text": "The Andy Griffith Show on CBS is finishing the 1967-68 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1969,
+          "kind": "song",
+          "text": "\"Get Back\" by The Beatles with Billy Preston is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1969,
+          "kind": "movie",
+          "text": "Oliver! is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1969,
+          "kind": "book",
+          "text": "Portnoy's Complaint by Philip Roth is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1969,
+          "kind": "tv",
+          "text": "Rowan & Martin's Laugh-In on NBC is finishing the 1968-69 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1970,
+          "kind": "song",
+          "text": "\"American Woman\" / \"No Sugar Tonight\" by The Guess Who is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1970,
+          "kind": "movie",
+          "text": "Airport is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1970,
+          "kind": "book",
+          "text": "Love Story by Erich Segal is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1970,
+          "kind": "tv",
+          "text": "Rowan & Martin's Laugh-In on NBC is finishing the 1969-70 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1971,
+          "kind": "song",
+          "text": "\"Joy to the World\" by Three Dog Night is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1971,
+          "kind": "movie",
+          "text": "Sweet Sweetback's Baadasssss Song is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1971,
+          "kind": "book",
+          "text": "The Passions of the Mind by Irving Stone is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1971,
+          "kind": "tv",
+          "text": "Marcus Welby, M.D. on ABC is finishing the 1970-71 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1972,
+          "kind": "event",
+          "text": "Michelangelo's Pieta is damaged by a hammer-wielding vandal in St. Peter's Basilica."
+        },
+        {
+          "year": 1972,
+          "kind": "born",
+          "text": "The Notorious B.I.G., one of hip-hop's greatest rappers, is born in Brooklyn."
+        },
+        {
+          "year": 1972,
+          "kind": "song",
+          "text": "\"Oh Girl\" by The Chi-Lites is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1972,
+          "kind": "movie",
+          "text": "The Godfather is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1972,
+          "kind": "book",
+          "text": "The Winds of War by Herman Wouk is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1972,
+          "kind": "tv",
+          "text": "All in the Family on CBS is finishing the 1971-72 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1973,
+          "kind": "born",
+          "text": "Noel Fielding, comedian of The Mighty Boosh and Great British Bake Off host, is born."
+        },
+        {
+          "year": 1973,
+          "kind": "song",
+          "text": "\"Frankenstein\" by The Edgar Winter Group is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1973,
+          "kind": "movie",
+          "text": "Last Tango in Paris is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1973,
+          "kind": "book",
+          "text": "Once Is Not Enough by Jacqueline Susann is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1973,
+          "kind": "tv",
+          "text": "All in the Family on CBS is finishing the 1972-73 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1974,
+          "kind": "born",
+          "text": "Fairuza Balk, star of The Craft, is born in Point Reyes, California."
+        },
+        {
+          "year": 1974,
+          "kind": "song",
+          "text": "\"The Streak\" by Ray Stevens is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1974,
+          "kind": "movie",
+          "text": "The Sting is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1974,
+          "kind": "book",
+          "text": "Watership Down by Richard Adams is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1974,
+          "kind": "tv",
+          "text": "All in the Family on CBS is finishing the 1973-74 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1975,
+          "kind": "song",
+          "text": "\"Shining Star\" by Earth, Wind & Fire is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1975,
+          "kind": "movie",
+          "text": "The Happy Hooker is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1975,
+          "kind": "book",
+          "text": "The Moneychangers by Arthur Hailey is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1975,
+          "kind": "tv",
+          "text": "All in the Family on CBS is finishing the 1974-75 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1976,
+          "kind": "song",
+          "text": "\"Silly Love Songs\" by Wings is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1976,
+          "kind": "movie",
+          "text": "The Missouri Breaks is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1976,
+          "kind": "book",
+          "text": "1876 by Gore Vidal is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1976,
+          "kind": "tv",
+          "text": "All in the Family on CBS is finishing the 1975-76 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1977,
+          "kind": "song",
+          "text": "\"Sir Duke\" by Stevie Wonder is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1977,
+          "kind": "movie",
+          "text": "The Greatest is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1977,
+          "kind": "book",
+          "text": "Oliver's Story by Erich Segal is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1977,
+          "kind": "tv",
+          "text": "Happy Days on ABC is finishing the 1976-77 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1978,
+          "kind": "song",
+          "text": "\"With a Little Luck\" by Wings is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1978,
+          "kind": "movie",
+          "text": "The Greek Tycoon is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1978,
+          "kind": "book",
+          "text": "Bloodline by Sidney Sheldon is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1978,
+          "kind": "tv",
+          "text": "Laverne & Shirley on ABC is finishing the 1977-78 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1979,
+          "kind": "event",
+          "text": "Elton John becomes the first Western pop star to tour the Soviet Union, playing Leningrad."
+        },
+        {
+          "year": 1979,
+          "kind": "song",
+          "text": "\"Reunited\" by Peaches & Herb is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1979,
+          "kind": "movie",
+          "text": "Manhattan is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1979,
+          "kind": "book",
+          "text": "The Matarese Circle by Robert Ludlum is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1979,
+          "kind": "tv",
+          "text": "Laverne & Shirley on ABC is finishing the 1978-79 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1980,
+          "kind": "event",
+          "text": "The Empire Strikes Back opens in theaters, revealing one of cinema's most famous twists."
+        },
+        {
+          "year": 1980,
+          "kind": "born",
+          "text": "Gotye, the singer of \"Somebody That I Used to Know\", is born in Belgium."
+        },
+        {
+          "year": 1980,
+          "kind": "song",
+          "text": "\"Call Me\" by Blondie is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1980,
+          "kind": "movie",
+          "text": "Friday the 13th is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1980,
+          "kind": "book",
+          "text": "The Bourne Identity by Robert Ludlum is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1980,
+          "kind": "tv",
+          "text": "60 Minutes on CBS is finishing the 1979-80 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1981,
+          "kind": "event",
+          "text": "After the flop of Heaven's Gate, Transamerica sells United Artists to MGM."
+        },
+        {
+          "year": 1981,
+          "kind": "song",
+          "text": "\"Bette Davis Eyes\" by Kim Carnes is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1981,
+          "kind": "movie",
+          "text": "Bustin' Loose is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1981,
+          "kind": "book",
+          "text": "Noble House by James Clavell is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1981,
+          "kind": "tv",
+          "text": "Dallas on CBS is finishing the 1980-81 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1982,
+          "kind": "song",
+          "text": "\"Ebony and Ivory\" by Paul McCartney and Stevie Wonder is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1982,
+          "kind": "movie",
+          "text": "Conan the Barbarian is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1982,
+          "kind": "book",
+          "text": "The Parsifal Mosaic by Robert Ludlum is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1982,
+          "kind": "tv",
+          "text": "Dallas on CBS is finishing the 1981-82 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1983,
+          "kind": "song",
+          "text": "\"Let's Dance\" by David Bowie is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1983,
+          "kind": "movie",
+          "text": "Spacehunter: Adventures in the Forbidden Zone is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1983,
+          "kind": "book",
+          "text": "The Little Drummer Girl by John le Carre is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1983,
+          "kind": "tv",
+          "text": "60 Minutes on CBS is finishing the 1982-83 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1984,
+          "kind": "song",
+          "text": "\"Let's Hear It for the Boy\" by Deniece Williams is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1984,
+          "kind": "movie",
+          "text": "Indiana Jones and the Temple of Doom is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1984,
+          "kind": "book",
+          "text": "The Aquitaine Progression by Robert Ludlum is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1984,
+          "kind": "tv",
+          "text": "Dallas on CBS is finishing the 1983-84 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1985,
+          "kind": "song",
+          "text": "\"Everything She Wants\" by Wham! is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1985,
+          "kind": "movie",
+          "text": "Rambo: First Blood Part II is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1985,
+          "kind": "book",
+          "text": "Thinner by Richard Bachman (Stephen King) is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1985,
+          "kind": "tv",
+          "text": "Dynasty on ABC is finishing the 1984-85 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1986,
+          "kind": "song",
+          "text": "\"Greatest Love of All\" by Whitney Houston is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1986,
+          "kind": "movie",
+          "text": "Cobra is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1986,
+          "kind": "book",
+          "text": "A Perfect Spy by John le Carre is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1986,
+          "kind": "tv",
+          "text": "The Cosby Show on NBC is finishing the 1985-86 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1987,
+          "kind": "song",
+          "text": "\"With or Without You\" by U2 is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1987,
+          "kind": "movie",
+          "text": "Beverly Hills Cop II is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1987,
+          "kind": "book",
+          "text": "Fine Things by Danielle Steel is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1987,
+          "kind": "tv",
+          "text": "The Cosby Show on NBC is finishing the 1986-87 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1988,
+          "kind": "song",
+          "text": "\"Anything for You\" by Gloria Estefan and Miami Sound Machine is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1988,
+          "kind": "movie",
+          "text": "Willow is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1988,
+          "kind": "book",
+          "text": "Zoya by Danielle Steel is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1988,
+          "kind": "tv",
+          "text": "The Cosby Show on NBC is finishing the 1987-88 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1989,
+          "kind": "song",
+          "text": "\"Forever Your Girl\" by Paula Abdul is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1989,
+          "kind": "movie",
+          "text": "See No Evil, Hear No Evil is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1989,
+          "kind": "book",
+          "text": "The Satanic Verses by Salman Rushdie is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1989,
+          "kind": "tv",
+          "text": "The Cosby Show on NBC is finishing the 1988-89 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1990,
+          "kind": "song",
+          "text": "\"Vogue\" by Madonna is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1990,
+          "kind": "movie",
+          "text": "Back to the Future Part III is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1990,
+          "kind": "book",
+          "text": "The Stand by Stephen King is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1990,
+          "kind": "tv",
+          "text": "The Cosby Show on NBC and Roseanne on ABC are finishing the 1989-90 season tied as the top-rated shows on U.S. TV."
+        },
+        {
+          "year": 1991,
+          "kind": "song",
+          "text": "\"I Don't Wanna Cry\" by Mariah Carey is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1991,
+          "kind": "movie",
+          "text": "Backdraft is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1991,
+          "kind": "book",
+          "text": "Loves Music, Loves to Dance by Mary Higgins Clark is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1991,
+          "kind": "tv",
+          "text": "Cheers on NBC is finishing the 1990-91 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1992,
+          "kind": "event",
+          "text": "Robin Williams and Bette Midler are the final guests on Johnny Carson's Tonight Show."
+        },
+        {
+          "year": 1992,
+          "kind": "song",
+          "text": "\"Jump\" by Kris Kross is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1992,
+          "kind": "movie",
+          "text": "Lethal Weapon 3 is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1992,
+          "kind": "book",
+          "text": "Jewels by Danielle Steel is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1992,
+          "kind": "tv",
+          "text": "60 Minutes on CBS is finishing the 1991-92 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1993,
+          "kind": "song",
+          "text": "\"That's the Way Love Goes\" by Janet Jackson is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1993,
+          "kind": "movie",
+          "text": "Sliver is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1993,
+          "kind": "book",
+          "text": "The Bridges of Madison County by Robert James Waller is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1993,
+          "kind": "tv",
+          "text": "60 Minutes on CBS is finishing the 1992-93 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1994,
+          "kind": "born",
+          "text": "Tom Daley, British Olympic diving champion, is born in Plymouth, England."
+        },
+        {
+          "year": 1994,
+          "kind": "song",
+          "text": "\"I Swear\" by All-4-One is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1994,
+          "kind": "movie",
+          "text": "Maverick is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1994,
+          "kind": "book",
+          "text": "The Celestine Prophecy by James Redfield is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1994,
+          "kind": "tv",
+          "text": "60 Minutes on CBS is finishing the 1993-94 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1995,
+          "kind": "song",
+          "text": "\"This Is How We Do It\" by Montell Jordan is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1995,
+          "kind": "movie",
+          "text": "Die Hard with a Vengeance is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1995,
+          "kind": "book",
+          "text": "The Rainmaker by John Grisham is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1995,
+          "kind": "tv",
+          "text": "Seinfeld on NBC is finishing the 1994-95 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1996,
+          "kind": "song",
+          "text": "\"Tha Crossroads\" by Bone Thugs-n-Harmony is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1996,
+          "kind": "movie",
+          "text": "Mission: Impossible is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1996,
+          "kind": "book",
+          "text": "How Stella Got Her Groove Back by Terry McMillan is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1996,
+          "kind": "tv",
+          "text": "ER on NBC is finishing the 1995-96 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1997,
+          "kind": "song",
+          "text": "\"MMMBop\" by Hanson is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1997,
+          "kind": "movie",
+          "text": "The Lost World: Jurassic Park is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1997,
+          "kind": "book",
+          "text": "Pretend You Don't See Her by Mary Higgins Clark is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1997,
+          "kind": "tv",
+          "text": "ER on NBC is finishing the 1996-97 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1998,
+          "kind": "event",
+          "text": "Indonesian President Suharto resigns after 31 years in power."
+        },
+        {
+          "year": 1998,
+          "kind": "song",
+          "text": "\"My All\" by Mariah Carey is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1998,
+          "kind": "movie",
+          "text": "Godzilla is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1998,
+          "kind": "book",
+          "text": "You Belong to Me by Mary Higgins Clark is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1998,
+          "kind": "tv",
+          "text": "Seinfeld on NBC is finishing the 1997-98 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 1999,
+          "kind": "song",
+          "text": "\"Livin' la Vida Loca\" by Ricky Martin is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1999,
+          "kind": "movie",
+          "text": "Star Wars: Episode I - The Phantom Menace is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1999,
+          "kind": "book",
+          "text": "We'll Meet Again by Mary Higgins Clark is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1999,
+          "kind": "tv",
+          "text": "ER on NBC is finishing the 1998-99 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2000,
+          "kind": "died",
+          "text": "Sir John Gielgud, one of the great Shakespearean actors, dies at 96."
+        },
+        {
+          "year": 2000,
+          "kind": "song",
+          "text": "\"Maria Maria\" by Santana featuring The Product G&B is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2000,
+          "kind": "movie",
+          "text": "Dinosaur is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2000,
+          "kind": "book",
+          "text": "Before I Say Good-Bye by Mary Higgins Clark is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2000,
+          "kind": "tv",
+          "text": "Who Wants to Be a Millionaire on ABC is finishing the 1999-2000 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2001,
+          "kind": "song",
+          "text": "\"All for You\" by Janet Jackson is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2001,
+          "kind": "movie",
+          "text": "Pearl Harbor is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2001,
+          "kind": "book",
+          "text": "On the Street Where You Live by Mary Higgins Clark is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2001,
+          "kind": "tv",
+          "text": "Survivor on CBS is finishing the 2000-01 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2002,
+          "kind": "song",
+          "text": "\"Foolish\" by Ashanti is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2002,
+          "kind": "movie",
+          "text": "Star Wars: Episode II - Attack of the Clones is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2002,
+          "kind": "book",
+          "text": "The Shelters of Stone by Jean M. Auel is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2002,
+          "kind": "tv",
+          "text": "Friends on NBC is finishing the 2001-02 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2003,
+          "kind": "song",
+          "text": "\"Get Busy\" by Sean Paul is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2003,
+          "kind": "movie",
+          "text": "Bruce Almighty is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2003,
+          "kind": "book",
+          "text": "Armageddon by Tim LaHaye and Jerry B. Jenkins is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2003,
+          "kind": "tv",
+          "text": "CSI: Crime Scene Investigation on CBS is finishing the 2002-03 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2004,
+          "kind": "song",
+          "text": "\"Burn\" by Usher is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2004,
+          "kind": "movie",
+          "text": "Shrek 2 is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2004,
+          "kind": "book",
+          "text": "The Da Vinci Code by Dan Brown is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2004,
+          "kind": "tv",
+          "text": "CSI: Crime Scene Investigation on CBS is finishing the 2003-04 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2005,
+          "kind": "event",
+          "text": "Kingda Ka, then the world's tallest roller coaster, opens in New Jersey."
+        },
+        {
+          "year": 2005,
+          "kind": "song",
+          "text": "\"Hollaback Girl\" by Gwen Stefani is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2005,
+          "kind": "movie",
+          "text": "Star Wars: Episode III - Revenge of the Sith is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2005,
+          "kind": "book",
+          "text": "True Believer by Nicholas Sparks is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2005,
+          "kind": "tv",
+          "text": "CSI: Crime Scene Investigation on CBS is finishing the 2004-05 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2006,
+          "kind": "event",
+          "text": "Montenegro votes for independence from its union with Serbia."
+        },
+        {
+          "year": 2006,
+          "kind": "song",
+          "text": "\"SOS\" by Rihanna is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2006,
+          "kind": "movie",
+          "text": "The Da Vinci Code is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2006,
+          "kind": "book",
+          "text": "Beach Road by James Patterson and Peter de Jonge is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2006,
+          "kind": "tv",
+          "text": "American Idol on FOX is finishing the 2005-06 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2007,
+          "kind": "song",
+          "text": "\"Buy U a Drank (Shawty Snappin')\" by T-Pain featuring Yung Joc is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2007,
+          "kind": "movie",
+          "text": "Pirates of the Caribbean: At World's End is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2007,
+          "kind": "book",
+          "text": "Simple Genius by David Baldacci is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2007,
+          "kind": "tv",
+          "text": "American Idol on FOX is finishing the 2006-07 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2008,
+          "kind": "song",
+          "text": "\"Take a Bow\" by Rihanna is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2008,
+          "kind": "movie",
+          "text": "Indiana Jones and the Kingdom of the Crystal Skull is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2008,
+          "kind": "book",
+          "text": "Sundays at Tiffany's by James Patterson and Gabrielle Charbonnet is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2008,
+          "kind": "tv",
+          "text": "American Idol on FOX is finishing the 2007-08 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2009,
+          "kind": "song",
+          "text": "\"Boom Boom Pow\" by The Black Eyed Peas is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2009,
+          "kind": "movie",
+          "text": "Night at the Museum: Battle of the Smithsonian is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2009,
+          "kind": "book",
+          "text": "8th Confession by James Patterson and Maxine Paetro is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2009,
+          "kind": "tv",
+          "text": "American Idol on FOX is finishing the 2008-09 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2010,
+          "kind": "event",
+          "text": "Japan launches IKAROS, the first spacecraft to sail between planets on sunlight."
+        },
+        {
+          "year": 2010,
+          "kind": "song",
+          "text": "\"Not Afraid\" by Eminem is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2010,
+          "kind": "movie",
+          "text": "Shrek Forever After is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2010,
+          "kind": "book",
+          "text": "The 9th Judgment by James Patterson and Maxine Paetro is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2010,
+          "kind": "tv",
+          "text": "American Idol on FOX is finishing the 2009-10 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2011,
+          "kind": "event",
+          "text": "Radio preacher Harold Camping's predicted end of the world comes and goes."
+        },
+        {
+          "year": 2011,
+          "kind": "song",
+          "text": "\"Rolling in the Deep\" by Adele is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2011,
+          "kind": "movie",
+          "text": "Pirates of the Caribbean: On Stranger Tides is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2011,
+          "kind": "book",
+          "text": "The Sixth Man by David Baldacci is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2011,
+          "kind": "tv",
+          "text": "American Idol on FOX is finishing the 2010-11 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2012,
+          "kind": "song",
+          "text": "\"Somebody That I Used to Know\" by Gotye featuring Kimbra is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2012,
+          "kind": "movie",
+          "text": "Men in Black 3 is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2012,
+          "kind": "book",
+          "text": "Fifty Shades of Grey by E. L. James is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2012,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is finishing the 2011-12 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2013,
+          "kind": "song",
+          "text": "\"Can't Hold Us\" by Macklemore & Ryan Lewis featuring Ray Dalton is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2013,
+          "kind": "movie",
+          "text": "Fast & Furious 6 is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2013,
+          "kind": "book",
+          "text": "12th of Never by James Patterson and Maxine Paetro is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2013,
+          "kind": "tv",
+          "text": "NCIS on CBS is finishing the 2012-13 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2014,
+          "kind": "song",
+          "text": "\"All of Me\" by John Legend is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2014,
+          "kind": "movie",
+          "text": "X-Men: Days of Future Past is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2014,
+          "kind": "book",
+          "text": "The Target by David Baldacci is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2014,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC and NCIS on CBS are finishing the 2013-14 season tied as the top-rated shows on U.S. TV."
+        },
+        {
+          "year": 2015,
+          "kind": "song",
+          "text": "\"See You Again\" by Wiz Khalifa featuring Charlie Puth is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2015,
+          "kind": "movie",
+          "text": "Tomorrowland is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2015,
+          "kind": "book",
+          "text": "Gathering Prey by John Sandford is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2015,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is finishing the 2014-15 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2016,
+          "kind": "song",
+          "text": "\"One Dance\" by Drake featuring Wizkid and Kyla is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2016,
+          "kind": "movie",
+          "text": "The Angry Birds Movie is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2016,
+          "kind": "book",
+          "text": "Extreme Prey by John Sandford is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2016,
+          "kind": "tv",
+          "text": "NCIS on CBS is finishing the 2015-16 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2017,
+          "kind": "event",
+          "text": "Ringling Bros. and Barnum & Bailey Circus performs its final show after 146 years."
+        },
+        {
+          "year": 2017,
+          "kind": "song",
+          "text": "\"Despacito\" by Luis Fonsi and Daddy Yankee featuring Justin Bieber is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2017,
+          "kind": "movie",
+          "text": "Alien: Covenant is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2017,
+          "kind": "book",
+          "text": "16th Seduction by James Patterson and Maxine Paetro is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2017,
+          "kind": "tv",
+          "text": "The Big Bang Theory on CBS is finishing the 2016-17 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2018,
+          "kind": "song",
+          "text": "\"This Is America\" by Childish Gambino is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2018,
+          "kind": "movie",
+          "text": "Solo: A Star Wars Story is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2018,
+          "kind": "book",
+          "text": "The 17th Suspect by James Patterson and Maxine Paetro is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2018,
+          "kind": "tv",
+          "text": "The Big Bang Theory on CBS is finishing the 2017-18 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2019,
+          "kind": "song",
+          "text": "\"Old Town Road\" by Lil Nas X featuring Billy Ray Cyrus is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2019,
+          "kind": "movie",
+          "text": "Aladdin is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2019,
+          "kind": "book",
+          "text": "18th Abduction by James Patterson and Maxine Paetro is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2019,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is finishing the 2018-19 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2020,
+          "kind": "song",
+          "text": "\"Stuck with U\" by Ariana Grande and Justin Bieber is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2020,
+          "kind": "movie",
+          "text": "Most U.S. movie theaters are closed by the COVID-19 pandemic, so there is no official No. 1 movie."
+        },
+        {
+          "year": 2020,
+          "kind": "book",
+          "text": "Camino Winds by John Grisham is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2020,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is finishing the 2019-20 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2021,
+          "kind": "song",
+          "text": "\"Leave the Door Open\" by Silk Sonic is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2021,
+          "kind": "movie",
+          "text": "Spiral is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2021,
+          "kind": "book",
+          "text": "Sooley by John Grisham is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2021,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is finishing the 2020-21 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2022,
+          "kind": "song",
+          "text": "\"First Class\" by Jack Harlow is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2022,
+          "kind": "movie",
+          "text": "Doctor Strange in the Multiverse of Madness is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2022,
+          "kind": "book",
+          "text": "It Ends with Us by Colleen Hoover is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2022,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is finishing the 2021-22 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2023,
+          "kind": "song",
+          "text": "\"Last Night\" by Morgan Wallen is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2023,
+          "kind": "movie",
+          "text": "Fast X is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2023,
+          "kind": "book",
+          "text": "The 23rd Midnight by James Patterson and Maxine Paetro is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2023,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is finishing the 2022-23 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2024,
+          "kind": "song",
+          "text": "\"I Had Some Help\" by Post Malone featuring Morgan Wallen is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2024,
+          "kind": "movie",
+          "text": "Furiosa: A Mad Max Saga is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2024,
+          "kind": "book",
+          "text": "King of Sloth by Ana Huang is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2024,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is finishing the 2023-24 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2025,
+          "kind": "song",
+          "text": "\"Luther\" by Kendrick Lamar and SZA is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2025,
+          "kind": "movie",
+          "text": "Lilo & Stitch is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2025,
+          "kind": "book",
+          "text": "25 Alive by James Patterson and Maxine Paetro is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2025,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is finishing the 2024-25 season as the top-rated show on U.S. TV."
+        },
+        {
+          "year": 2026,
+          "kind": "song",
+          "text": "\"Choosin' Texas\" by Ella Langley is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2026,
+          "kind": "movie",
+          "text": "Star Wars: The Mandalorian and Grogu is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2026,
+          "kind": "book",
+          "text": "Theo of Golden by Allen Levi is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2026,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is finishing the 2025-26 season as the top-rated show on U.S. TV."
+        }
+      ]
+    },
+    "sep7": {
+      "month": 9,
+      "day": 7,
+      "label": "September 7",
+      "facts": [
+        {
+          "year": 1191,
+          "kind": "event",
+          "text": "Richard the Lionheart defeats Saladin at the Battle of Arsuf during the Third Crusade."
+        },
+        {
+          "year": 1228,
+          "kind": "event",
+          "text": "Emperor Frederick II lands at Acre, starting the Sixth Crusade."
+        },
+        {
+          "year": 1303,
+          "kind": "event",
+          "text": "Agents of King Philip IV of France take Pope Boniface VIII prisoner."
+        },
+        {
+          "year": 1533,
+          "kind": "born",
+          "text": "Queen Elizabeth I of England is born at Greenwich Palace."
+        },
+        {
+          "year": 1565,
+          "kind": "event",
+          "text": "Spain's \"great relief\" force arrives to help break the Great Siege of Malta."
+        },
+        {
+          "year": 1630,
+          "kind": "event",
+          "text": "The Puritan settlement of Trimountaine is renamed Boston."
+        },
+        {
+          "year": 1695,
+          "kind": "event",
+          "text": "Pirate Henry Every seizes the treasure ship Ganj-i-Sawai, one of history's richest raids."
+        },
+        {
+          "year": 1707,
+          "kind": "born",
+          "text": "Comte de Buffon, French naturalist who inspired generations of biologists, is born."
+        },
+        {
+          "year": 1726,
+          "kind": "born",
+          "text": "Francois-Andre Philidor, the best chess player of his era and an opera composer, is born."
+        },
+        {
+          "year": 1776,
+          "kind": "event",
+          "text": "The Turtle makes history's first submarine attack, targeting HMS Eagle in New York Harbor."
+        },
+        {
+          "year": 1812,
+          "kind": "event",
+          "text": "Napoleon's army fights the Russians at Borodino, the bloodiest battle of the Napoleonic Wars."
+        },
+        {
+          "year": 1813,
+          "kind": "event",
+          "text": "The nickname \"Uncle Sam\" for the United States first appears in print, in the Troy Post."
+        },
+        {
+          "year": 1815,
+          "kind": "born",
+          "text": "John McDouall Stuart, the explorer who crossed Australia from south to north, is born."
+        },
+        {
+          "year": 1822,
+          "kind": "event",
+          "text": "Prince Pedro declares Brazil's independence from Portugal."
+        },
+        {
+          "year": 1829,
+          "kind": "born",
+          "text": "August Kekule, the chemist who discovered the ring shape of benzene, is born."
+        },
+        {
+          "year": 1855,
+          "kind": "born",
+          "text": "William Friese-Greene, a pioneer of motion picture cameras, is born in Bristol."
+        },
+        {
+          "year": 1856,
+          "kind": "event",
+          "text": "Finland's Saimaa Canal opens, linking Lake Saimaa to the Gulf of Finland."
+        },
+        {
+          "year": 1860,
+          "kind": "event",
+          "text": "Giuseppe Garibaldi enters Naples on his campaign to unify Italy."
+        },
+        {
+          "year": 1860,
+          "kind": "born",
+          "text": "Grandma Moses, who began painting in her late 70s and became a famous folk artist, is born."
+        },
+        {
+          "year": 1867,
+          "kind": "born",
+          "text": "J. P. Morgan Jr., banker and heir to the Morgan fortune, is born."
+        },
+        {
+          "year": 1876,
+          "kind": "event",
+          "text": "Jesse James's gang tries to rob a bank in Northfield, Minnesota, but armed townsfolk drive them off."
+        },
+        {
+          "year": 1887,
+          "kind": "born",
+          "text": "Edith Sitwell, the eccentric English poet, is born in Scarborough."
+        },
+        {
+          "year": 1901,
+          "kind": "event",
+          "text": "The Boxer Protocol is signed, ending the Boxer Rebellion in China."
+        },
+        {
+          "year": 1906,
+          "kind": "event",
+          "text": "Alberto Santos-Dumont flies his 14-bis airplane for the first time, near Paris."
+        },
+        {
+          "year": 1907,
+          "kind": "event",
+          "text": "The Cunard liner Lusitania sets sail from Liverpool to New York on her maiden voyage."
+        },
+        {
+          "year": 1908,
+          "kind": "born",
+          "text": "Michael DeBakey, the heart surgery pioneer, is born in Lake Charles, Louisiana."
+        },
+        {
+          "year": 1909,
+          "kind": "born",
+          "text": "Elia Kazan, director of On the Waterfront and A Streetcar Named Desire, is born."
+        },
+        {
+          "year": 1911,
+          "kind": "event",
+          "text": "Poet Guillaume Apollinaire is jailed on suspicion of stealing the Mona Lisa. He was innocent."
+        },
+        {
+          "year": 1912,
+          "kind": "born",
+          "text": "David Packard, co-founder of Hewlett-Packard, is born in Pueblo, Colorado."
+        },
+        {
+          "year": 1914,
+          "kind": "born",
+          "text": "James Van Allen, discoverer of Earth's Van Allen radiation belts, is born in Iowa."
+        },
+        {
+          "year": 1917,
+          "kind": "born",
+          "text": "Jacob Lawrence, the painter of the celebrated Migration Series, is born."
+        },
+        {
+          "year": 1921,
+          "kind": "event",
+          "text": "Atlantic City hosts the first Miss America Pageant."
+        },
+        {
+          "year": 1923,
+          "kind": "event",
+          "text": "The International Criminal Police Commission, today known as Interpol, is founded."
+        },
+        {
+          "year": 1923,
+          "kind": "born",
+          "text": "Peter Lawford, actor and member of the Rat Pack, is born in London."
+        },
+        {
+          "year": 1925,
+          "kind": "born",
+          "text": "Laura Ashley, the designer famous for floral prints, is born in Wales."
+        },
+        {
+          "year": 1926,
+          "kind": "born",
+          "text": "Don Messick, the original voice of Scooby-Doo, is born in Buffalo, New York."
+        },
+        {
+          "year": 1927,
+          "kind": "event",
+          "text": "Philo Farnsworth transmits the first image with an all-electronic television system."
+        },
+        {
+          "year": 1927,
+          "kind": "born",
+          "text": "Eric Hill, the author and illustrator of the Spot the dog books, is born in London."
+        },
+        {
+          "year": 1930,
+          "kind": "born",
+          "text": "Sonny Rollins, the legendary jazz tenor saxophonist, is born in New York City."
+        },
+        {
+          "year": 1930,
+          "kind": "born",
+          "text": "Baudouin, King of the Belgians for 42 years, is born."
+        },
+        {
+          "year": 1936,
+          "kind": "event",
+          "text": "The last known thylacine, the Tasmanian tiger, dies at the Hobart Zoo."
+        },
+        {
+          "year": 1936,
+          "kind": "born",
+          "text": "Buddy Holly, rock and roll pioneer behind \"Peggy Sue\", is born in Lubbock, Texas."
+        },
+        {
+          "year": 1940,
+          "kind": "event",
+          "text": "The Blitz begins: Germany's air force starts 57 straight nights of bombing on London."
+        },
+        {
+          "year": 1940,
+          "kind": "born",
+          "text": "Dario Argento, the Italian master of horror films, is born in Rome."
+        },
+        {
+          "year": 1943,
+          "kind": "born",
+          "text": "Gloria Gaynor, singer of the anthem \"I Will Survive\", is born in Newark, New Jersey."
+        },
+        {
+          "year": 1945,
+          "kind": "event",
+          "text": "Japanese forces on Wake Island surrender to U.S. Marines."
+        },
+        {
+          "year": 1945,
+          "kind": "event",
+          "text": "The Allies hold a victory parade in Berlin to mark the end of World War II."
+        },
+        {
+          "year": 1950,
+          "kind": "born",
+          "text": "Julie Kavner, the voice of Marge Simpson, is born in Los Angeles."
+        },
+        {
+          "year": 1951,
+          "kind": "born",
+          "text": "Chrissie Hynde, founder and frontwoman of The Pretenders, is born in Akron, Ohio."
+        },
+        {
+          "year": 1953,
+          "kind": "event",
+          "text": "Nikita Khrushchev becomes leader of the Soviet Communist Party."
+        },
+        {
+          "year": 1954,
+          "kind": "born",
+          "text": "Corbin Bernsen, star of L.A. Law and Major League, is born in Los Angeles."
+        },
+        {
+          "year": 1954,
+          "kind": "born",
+          "text": "Michael Emerson, Ben Linus on the TV series Lost, is born in Iowa."
+        },
+        {
+          "year": 1956,
+          "kind": "born",
+          "text": "Diane Warren, songwriter of \"I Don't Want to Miss a Thing\", is born in California."
+        },
+        {
+          "year": 1963,
+          "kind": "event",
+          "text": "The Pro Football Hall of Fame opens in Canton, Ohio, with 17 charter members."
+        },
+        {
+          "year": 1964,
+          "kind": "born",
+          "text": "Eazy-E, the rapper who co-founded N.W.A, is born in Compton, California."
+        },
+        {
+          "year": 1965,
+          "kind": "song",
+          "text": "\"Help!\" by The Beatles is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1965,
+          "kind": "movie",
+          "text": "The Sound of Music is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1965,
+          "kind": "book",
+          "text": "The Source by James Michener is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1965,
+          "kind": "tv",
+          "text": "Bonanza on NBC is the reigning top-rated show on U.S. TV after winning the 1964-65 season."
+        },
+        {
+          "year": 1966,
+          "kind": "song",
+          "text": "\"You Can't Hurry Love\" by The Supremes is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1966,
+          "kind": "movie",
+          "text": "How to Steal a Million is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1966,
+          "kind": "book",
+          "text": "Valley of the Dolls by Jacqueline Susann is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1966,
+          "kind": "tv",
+          "text": "Bonanza on NBC is the reigning top-rated show on U.S. TV after winning the 1965-66 season."
+        },
+        {
+          "year": 1967,
+          "kind": "born",
+          "text": "Leslie Jones, comedian and Saturday Night Live star, is born in Memphis."
+        },
+        {
+          "year": 1967,
+          "kind": "song",
+          "text": "\"Ode to Billie Joe\" by Bobbie Gentry is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1967,
+          "kind": "movie",
+          "text": "In the Heat of the Night is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1967,
+          "kind": "book",
+          "text": "The Arrangement by Elia Kazan is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1967,
+          "kind": "tv",
+          "text": "Bonanza on NBC is the reigning top-rated show on U.S. TV after winning the 1966-67 season."
+        },
+        {
+          "year": 1968,
+          "kind": "song",
+          "text": "\"People Got to Be Free\" by The Rascals is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1968,
+          "kind": "movie",
+          "text": "2001: A Space Odyssey is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1968,
+          "kind": "book",
+          "text": "Airport by Arthur Hailey is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1968,
+          "kind": "tv",
+          "text": "The Andy Griffith Show on CBS is the reigning top-rated show on U.S. TV after winning the 1967-68 season."
+        },
+        {
+          "year": 1969,
+          "kind": "song",
+          "text": "\"Honky Tonk Women\" by The Rolling Stones is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1969,
+          "kind": "movie",
+          "text": "Daddy's Gone-A-Hunting is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1969,
+          "kind": "book",
+          "text": "The Love Machine by Jacqueline Susann is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1969,
+          "kind": "tv",
+          "text": "Rowan & Martin's Laugh-In on NBC is the reigning top-rated show on U.S. TV after winning the 1968-69 season."
+        },
+        {
+          "year": 1970,
+          "kind": "song",
+          "text": "\"War\" by Edwin Starr is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1970,
+          "kind": "movie",
+          "text": "On a Clear Day You Can See Forever is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1970,
+          "kind": "book",
+          "text": "Love Story by Erich Segal is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1970,
+          "kind": "tv",
+          "text": "Rowan & Martin's Laugh-In on NBC is the reigning top-rated show on U.S. TV after winning the 1969-70 season."
+        },
+        {
+          "year": 1971,
+          "kind": "song",
+          "text": "\"Go Away Little Girl\" by Donny Osmond is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1971,
+          "kind": "movie",
+          "text": "Sweet Sweetback's Baadasssss Song is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1971,
+          "kind": "book",
+          "text": "The Exorcist by William Peter Blatty is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1971,
+          "kind": "tv",
+          "text": "Marcus Welby, M.D. on ABC is the reigning top-rated show on U.S. TV after winning the 1970-71 season."
+        },
+        {
+          "year": 1972,
+          "kind": "song",
+          "text": "\"Alone Again (Naturally)\" by Gilbert O'Sullivan is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1972,
+          "kind": "movie",
+          "text": "The Godfather is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1972,
+          "kind": "book",
+          "text": "Jonathan Livingston Seagull by Richard Bach is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1972,
+          "kind": "tv",
+          "text": "All in the Family on CBS is the reigning top-rated show on U.S. TV after winning the 1971-72 season."
+        },
+        {
+          "year": 1973,
+          "kind": "song",
+          "text": "\"Let's Get It On\" by Marvin Gaye is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1973,
+          "kind": "movie",
+          "text": "Lady Kung Fu is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1973,
+          "kind": "book",
+          "text": "Breakfast of Champions by Kurt Vonnegut is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1973,
+          "kind": "tv",
+          "text": "All in the Family on CBS is the reigning top-rated show on U.S. TV after winning the 1972-73 season."
+        },
+        {
+          "year": 1974,
+          "kind": "song",
+          "text": "\"(You're) Having My Baby\" by Paul Anka and Odia Coates is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1974,
+          "kind": "movie",
+          "text": "That's Entertainment! is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1974,
+          "kind": "book",
+          "text": "Tinker Tailor Soldier Spy by John le Carre is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1974,
+          "kind": "tv",
+          "text": "All in the Family on CBS is the reigning top-rated show on U.S. TV after winning the 1973-74 season."
+        },
+        {
+          "year": 1975,
+          "kind": "song",
+          "text": "\"Rhinestone Cowboy\" by Glen Campbell is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1975,
+          "kind": "movie",
+          "text": "Jaws is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1975,
+          "kind": "book",
+          "text": "Ragtime by E. L. Doctorow is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1975,
+          "kind": "tv",
+          "text": "All in the Family on CBS is the reigning top-rated show on U.S. TV after winning the 1974-75 season."
+        },
+        {
+          "year": 1976,
+          "kind": "song",
+          "text": "\"(Shake, Shake, Shake) Shake Your Booty\" by KC and the Sunshine Band is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1976,
+          "kind": "movie",
+          "text": "Survive! is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1976,
+          "kind": "book",
+          "text": "Trinity by Leon Uris is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1976,
+          "kind": "tv",
+          "text": "All in the Family on CBS is the reigning top-rated show on U.S. TV after winning the 1975-76 season."
+        },
+        {
+          "year": 1977,
+          "kind": "event",
+          "text": "The U.S. and Panama sign treaties to hand the Panama Canal over to Panama."
+        },
+        {
+          "year": 1977,
+          "kind": "song",
+          "text": "\"Best of My Love\" by The Emotions is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1977,
+          "kind": "movie",
+          "text": "Star Wars is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1977,
+          "kind": "book",
+          "text": "The Thorn Birds by Colleen McCullough is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1977,
+          "kind": "tv",
+          "text": "Happy Days on ABC is the reigning top-rated show on U.S. TV after winning the 1976-77 season."
+        },
+        {
+          "year": 1978,
+          "kind": "died",
+          "text": "Keith Moon, The Who's legendary wild-man drummer, dies in London at age 32."
+        },
+        {
+          "year": 1978,
+          "kind": "song",
+          "text": "\"Boogie Oogie Oogie\" by A Taste of Honey is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1978,
+          "kind": "movie",
+          "text": "Animal House is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1978,
+          "kind": "book",
+          "text": "No New York Times best-seller list is printed: a newspaper strike has shut down the paper."
+        },
+        {
+          "year": 1978,
+          "kind": "tv",
+          "text": "Laverne & Shirley on ABC is the reigning top-rated show on U.S. TV after winning the 1977-78 season."
+        },
+        {
+          "year": 1979,
+          "kind": "event",
+          "text": "ESPN launches as a 24-hour cable network devoted to sports."
+        },
+        {
+          "year": 1979,
+          "kind": "event",
+          "text": "Chrysler asks the U.S. government for $1.5 billion to stave off bankruptcy."
+        },
+        {
+          "year": 1979,
+          "kind": "song",
+          "text": "\"My Sharona\" by The Knack is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1979,
+          "kind": "movie",
+          "text": "North Dallas Forty is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1979,
+          "kind": "book",
+          "text": "Sophie's Choice by William Styron is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1979,
+          "kind": "tv",
+          "text": "Laverne & Shirley on ABC is the reigning top-rated show on U.S. TV after winning the 1978-79 season."
+        },
+        {
+          "year": 1980,
+          "kind": "song",
+          "text": "\"Upside Down\" by Diana Ross is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1980,
+          "kind": "movie",
+          "text": "Smokey and the Bandit II is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1980,
+          "kind": "book",
+          "text": "Rage of Angels by Sidney Sheldon is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1980,
+          "kind": "tv",
+          "text": "60 Minutes on CBS is the reigning top-rated show on U.S. TV after winning the 1979-80 season."
+        },
+        {
+          "year": 1981,
+          "kind": "song",
+          "text": "\"Endless Love\" by Diana Ross and Lionel Richie is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1981,
+          "kind": "movie",
+          "text": "Raiders of the Lost Ark is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1981,
+          "kind": "book",
+          "text": "Cujo by Stephen King is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1981,
+          "kind": "tv",
+          "text": "Dallas on CBS is the reigning top-rated show on U.S. TV after winning the 1980-81 season."
+        },
+        {
+          "year": 1982,
+          "kind": "song",
+          "text": "\"Hard to Say I'm Sorry\" by Chicago is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1982,
+          "kind": "movie",
+          "text": "E.T. the Extra-Terrestrial is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1982,
+          "kind": "book",
+          "text": "Different Seasons by Stephen King is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1982,
+          "kind": "tv",
+          "text": "Dallas on CBS is the reigning top-rated show on U.S. TV after winning the 1981-82 season."
+        },
+        {
+          "year": 1983,
+          "kind": "song",
+          "text": "\"Maniac\" by Michael Sembello is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1983,
+          "kind": "movie",
+          "text": "Mr. Mom is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1983,
+          "kind": "book",
+          "text": "The Name of the Rose by Umberto Eco is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1983,
+          "kind": "tv",
+          "text": "60 Minutes on CBS is the reigning top-rated show on U.S. TV after winning the 1982-83 season."
+        },
+        {
+          "year": 1984,
+          "kind": "song",
+          "text": "\"What's Love Got to Do with It\" by Tina Turner is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1984,
+          "kind": "movie",
+          "text": "Tightrope is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1984,
+          "kind": "book",
+          "text": "First Among Equals by Jeffrey Archer is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1984,
+          "kind": "tv",
+          "text": "Dallas on CBS is the reigning top-rated show on U.S. TV after winning the 1983-84 season."
+        },
+        {
+          "year": 1985,
+          "kind": "song",
+          "text": "\"St. Elmo's Fire (Man in Motion)\" by John Parr is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1985,
+          "kind": "movie",
+          "text": "Back to the Future is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1985,
+          "kind": "book",
+          "text": "Lucky by Jackie Collins is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1985,
+          "kind": "tv",
+          "text": "Dynasty on ABC is the reigning top-rated show on U.S. TV after winning the 1984-85 season."
+        },
+        {
+          "year": 1986,
+          "kind": "event",
+          "text": "Desmond Tutu becomes the first Black Archbishop of Cape Town."
+        },
+        {
+          "year": 1986,
+          "kind": "song",
+          "text": "\"Take My Breath Away\" by Berlin is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1986,
+          "kind": "movie",
+          "text": "Stand by Me is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1986,
+          "kind": "book",
+          "text": "Red Storm Rising by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1986,
+          "kind": "tv",
+          "text": "The Cosby Show on NBC is the reigning top-rated show on U.S. TV after winning the 1985-86 season."
+        },
+        {
+          "year": 1987,
+          "kind": "born",
+          "text": "Evan Rachel Wood, star of Westworld and Thirteen, is born in Raleigh, North Carolina."
+        },
+        {
+          "year": 1987,
+          "kind": "song",
+          "text": "\"La Bamba\" by Los Lobos is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1987,
+          "kind": "movie",
+          "text": "Stakeout is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1987,
+          "kind": "book",
+          "text": "Presumed Innocent by Scott Turow is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1987,
+          "kind": "tv",
+          "text": "The Cosby Show on NBC is the reigning top-rated show on U.S. TV after winning the 1986-87 season."
+        },
+        {
+          "year": 1988,
+          "kind": "song",
+          "text": "\"Sweet Child o' Mine\" by Guns N' Roses is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1988,
+          "kind": "movie",
+          "text": "Moon over Parador is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1988,
+          "kind": "book",
+          "text": "The Cardinal of the Kremlin by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1988,
+          "kind": "tv",
+          "text": "The Cosby Show on NBC is the reigning top-rated show on U.S. TV after winning the 1987-88 season."
+        },
+        {
+          "year": 1989,
+          "kind": "song",
+          "text": "\"Hangin' Tough\" by New Kids on the Block is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1989,
+          "kind": "movie",
+          "text": "Uncle Buck is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1989,
+          "kind": "book",
+          "text": "Clear and Present Danger by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1989,
+          "kind": "tv",
+          "text": "The Cosby Show on NBC is the reigning top-rated show on U.S. TV after winning the 1988-89 season."
+        },
+        {
+          "year": 1990,
+          "kind": "song",
+          "text": "\"Blaze of Glory\" by Jon Bon Jovi is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1990,
+          "kind": "movie",
+          "text": "Ghost is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1990,
+          "kind": "book",
+          "text": "Memories of Midnight by Sidney Sheldon is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1990,
+          "kind": "tv",
+          "text": "The Cosby Show on NBC and Roseanne on ABC share the crown as top-rated U.S. TV shows of the 1989-90 season just ended."
+        },
+        {
+          "year": 1991,
+          "kind": "song",
+          "text": "\"(Everything I Do) I Do It for You\" by Bryan Adams is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1991,
+          "kind": "movie",
+          "text": "Dead Again is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1991,
+          "kind": "book",
+          "text": "The Sum of All Fears by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1991,
+          "kind": "tv",
+          "text": "Cheers on NBC is the reigning top-rated show on U.S. TV after winning the 1990-91 season."
+        },
+        {
+          "year": 1992,
+          "kind": "song",
+          "text": "\"End of the Road\" by Boyz II Men is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1992,
+          "kind": "movie",
+          "text": "Honeymoon in Vegas is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1992,
+          "kind": "book",
+          "text": "Gerald's Game by Stephen King is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1992,
+          "kind": "tv",
+          "text": "60 Minutes on CBS is the reigning top-rated show on U.S. TV after winning the 1991-92 season."
+        },
+        {
+          "year": 1993,
+          "kind": "song",
+          "text": "\"Dreamlover\" by Mariah Carey is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1993,
+          "kind": "movie",
+          "text": "The Fugitive is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1993,
+          "kind": "book",
+          "text": "Without Remorse by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1993,
+          "kind": "tv",
+          "text": "60 Minutes on CBS is the reigning top-rated show on U.S. TV after winning the 1992-93 season."
+        },
+        {
+          "year": 1994,
+          "kind": "song",
+          "text": "\"I'll Make Love to You\" by Boyz II Men is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1994,
+          "kind": "movie",
+          "text": "Forrest Gump is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1994,
+          "kind": "book",
+          "text": "Debt of Honor by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1994,
+          "kind": "tv",
+          "text": "60 Minutes on CBS is the reigning top-rated show on U.S. TV after winning the 1993-94 season."
+        },
+        {
+          "year": 1995,
+          "kind": "event",
+          "text": "Space Shuttle Endeavour launches on mission STS-69."
+        },
+        {
+          "year": 1995,
+          "kind": "song",
+          "text": "\"Gangsta's Paradise\" by Coolio featuring L.V. is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1995,
+          "kind": "movie",
+          "text": "To Wong Foo, Thanks for Everything! Julie Newmar is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1995,
+          "kind": "book",
+          "text": "From Potter's Field by Patricia Cornwell is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1995,
+          "kind": "tv",
+          "text": "Seinfeld on NBC is the reigning top-rated show on U.S. TV after winning the 1994-95 season."
+        },
+        {
+          "year": 1996,
+          "kind": "song",
+          "text": "\"Macarena\" (Bayside Boys Mix)\" by Los del Rio is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1996,
+          "kind": "movie",
+          "text": "Bulletproof is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1996,
+          "kind": "book",
+          "text": "Executive Orders by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1996,
+          "kind": "tv",
+          "text": "ER on NBC is the reigning top-rated show on U.S. TV after winning the 1995-96 season."
+        },
+        {
+          "year": 1997,
+          "kind": "event",
+          "text": "The F-22 Raptor stealth fighter makes its first flight."
+        },
+        {
+          "year": 1997,
+          "kind": "song",
+          "text": "\"Honey\" by Mariah Carey is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1997,
+          "kind": "movie",
+          "text": "Fire Down Below is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1997,
+          "kind": "book",
+          "text": "Cold Mountain by Charles Frazier is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1997,
+          "kind": "tv",
+          "text": "ER on NBC is the reigning top-rated show on U.S. TV after winning the 1996-97 season."
+        },
+        {
+          "year": 1998,
+          "kind": "song",
+          "text": "\"I Don't Want to Miss a Thing\" by Aerosmith is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1998,
+          "kind": "movie",
+          "text": "Rounders is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1998,
+          "kind": "book",
+          "text": "Rainbow Six by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1998,
+          "kind": "tv",
+          "text": "Seinfeld on NBC is the reigning top-rated show on U.S. TV after winning the 1997-98 season."
+        },
+        {
+          "year": 1999,
+          "kind": "born",
+          "text": "Gracie Abrams, singer-songwriter of \"I Love You, I'm Sorry\", is born in Los Angeles."
+        },
+        {
+          "year": 1999,
+          "kind": "song",
+          "text": "\"Bailamos\" by Enrique Iglesias is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 1999,
+          "kind": "movie",
+          "text": "Stigmata is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 1999,
+          "kind": "book",
+          "text": "Black Notice by Patricia Cornwell is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 1999,
+          "kind": "tv",
+          "text": "ER on NBC is the reigning top-rated show on U.S. TV after winning the 1998-99 season."
+        },
+        {
+          "year": 2000,
+          "kind": "song",
+          "text": "\"Doesn't Really Matter\" by Janet Jackson is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2000,
+          "kind": "movie",
+          "text": "The Watcher is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2000,
+          "kind": "book",
+          "text": "Winter Solstice by Rosamunde Pilcher is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2000,
+          "kind": "tv",
+          "text": "Who Wants to Be a Millionaire on ABC is the reigning top-rated show on U.S. TV after winning the 1999-2000 season."
+        },
+        {
+          "year": 2001,
+          "kind": "song",
+          "text": "\"I'm Real (Murder Remix)\" by Jennifer Lopez featuring Ja Rule is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2001,
+          "kind": "movie",
+          "text": "The Musketeer is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2001,
+          "kind": "book",
+          "text": "Valhalla Rising by Clive Cussler is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2001,
+          "kind": "tv",
+          "text": "Survivor on CBS is the reigning top-rated show on U.S. TV after winning the 2000-01 season."
+        },
+        {
+          "year": 2002,
+          "kind": "song",
+          "text": "\"Dilemma\" by Nelly featuring Kelly Rowland is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2002,
+          "kind": "movie",
+          "text": "Swimfan is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2002,
+          "kind": "book",
+          "text": "Red Rabbit by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2002,
+          "kind": "tv",
+          "text": "Friends on NBC is the reigning top-rated show on U.S. TV after winning the 2001-02 season."
+        },
+        {
+          "year": 2003,
+          "kind": "died",
+          "text": "Warren Zevon, the singer of \"Werewolves of London\", dies at 56."
+        },
+        {
+          "year": 2003,
+          "kind": "song",
+          "text": "\"Shake Ya Tailfeather\" by Nelly, P. Diddy and Murphy Lee is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2003,
+          "kind": "movie",
+          "text": "Dickie Roberts: Former Child Star is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2003,
+          "kind": "book",
+          "text": "The Teeth of the Tiger by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2003,
+          "kind": "tv",
+          "text": "CSI: Crime Scene Investigation on CBS is the reigning top-rated show on U.S. TV after winning the 2002-03 season."
+        },
+        {
+          "year": 2004,
+          "kind": "song",
+          "text": "\"Goodies\" by Ciara featuring Petey Pablo is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2004,
+          "kind": "movie",
+          "text": "Resident Evil: Apocalypse is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2004,
+          "kind": "book",
+          "text": "The Da Vinci Code by Dan Brown is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2004,
+          "kind": "tv",
+          "text": "CSI: Crime Scene Investigation on CBS is the reigning top-rated show on U.S. TV after winning the 2003-04 season."
+        },
+        {
+          "year": 2005,
+          "kind": "event",
+          "text": "Egypt holds its first presidential election with more than one candidate."
+        },
+        {
+          "year": 2005,
+          "kind": "song",
+          "text": "\"We Belong Together\" by Mariah Carey is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2005,
+          "kind": "movie",
+          "text": "The Exorcism of Emily Rose is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2005,
+          "kind": "book",
+          "text": "Chill Factor by Sandra Brown is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2005,
+          "kind": "tv",
+          "text": "CSI: Crime Scene Investigation on CBS is the reigning top-rated show on U.S. TV after winning the 2004-05 season."
+        },
+        {
+          "year": 2006,
+          "kind": "song",
+          "text": "\"SexyBack\" by Justin Timberlake is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2006,
+          "kind": "movie",
+          "text": "The Covenant is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2006,
+          "kind": "book",
+          "text": "Judge and Jury by James Patterson and Andrew Gross is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2006,
+          "kind": "tv",
+          "text": "American Idol on FOX is the reigning top-rated show on U.S. TV after winning the 2005-06 season."
+        },
+        {
+          "year": 2007,
+          "kind": "song",
+          "text": "\"Big Girls Don't Cry\" by Fergie is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2007,
+          "kind": "movie",
+          "text": "3:10 to Yuma is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2007,
+          "kind": "book",
+          "text": "A Thousand Splendid Suns by Khaled Hosseini is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2007,
+          "kind": "tv",
+          "text": "American Idol on FOX is the reigning top-rated show on U.S. TV after winning the 2006-07 season."
+        },
+        {
+          "year": 2008,
+          "kind": "song",
+          "text": "\"Whatever You Like\" by T.I. is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2008,
+          "kind": "movie",
+          "text": "Bangkok Dangerous is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2008,
+          "kind": "book",
+          "text": "The Force Unleashed by Sean Williams is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2008,
+          "kind": "tv",
+          "text": "American Idol on FOX is the reigning top-rated show on U.S. TV after winning the 2007-08 season."
+        },
+        {
+          "year": 2009,
+          "kind": "song",
+          "text": "\"I Gotta Feeling\" by The Black Eyed Peas is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2009,
+          "kind": "movie",
+          "text": "I Can Do Bad All by Myself is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2009,
+          "kind": "book",
+          "text": "South of Broad by Pat Conroy is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2009,
+          "kind": "tv",
+          "text": "American Idol on FOX is the reigning top-rated show on U.S. TV after winning the 2008-09 season."
+        },
+        {
+          "year": 2010,
+          "kind": "song",
+          "text": "\"Love the Way You Lie\" by Eminem featuring Rihanna is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2010,
+          "kind": "movie",
+          "text": "Resident Evil: Afterlife is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2010,
+          "kind": "book",
+          "text": "The Postcard Killers by James Patterson and Liza Marklund is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2010,
+          "kind": "tv",
+          "text": "American Idol on FOX is the reigning top-rated show on U.S. TV after winning the 2009-10 season."
+        },
+        {
+          "year": 2011,
+          "kind": "song",
+          "text": "\"Moves Like Jagger\" by Maroon 5 featuring Christina Aguilera is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2011,
+          "kind": "movie",
+          "text": "Contagion is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2011,
+          "kind": "book",
+          "text": "The Omen Machine by Terry Goodkind is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2011,
+          "kind": "tv",
+          "text": "American Idol on FOX is the reigning top-rated show on U.S. TV after winning the 2010-11 season."
+        },
+        {
+          "year": 2012,
+          "kind": "song",
+          "text": "\"We Are Never Ever Getting Back Together\" by Taylor Swift is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2012,
+          "kind": "movie",
+          "text": "The Possession is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2012,
+          "kind": "book",
+          "text": "Fifty Shades of Grey by E. L. James is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2012,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2011-12 season."
+        },
+        {
+          "year": 2013,
+          "kind": "song",
+          "text": "\"Blurred Lines\" by Robin Thicke featuring T.I. and Pharrell is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2013,
+          "kind": "movie",
+          "text": "Riddick is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2013,
+          "kind": "book",
+          "text": "The Cuckoo's Calling by Robert Galbraith (J. K. Rowling) is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2013,
+          "kind": "tv",
+          "text": "NCIS on CBS is the reigning top-rated show on U.S. TV after winning the 2012-13 season."
+        },
+        {
+          "year": 2014,
+          "kind": "song",
+          "text": "\"Shake It Off\" by Taylor Swift is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2014,
+          "kind": "movie",
+          "text": "Guardians of the Galaxy is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2014,
+          "kind": "book",
+          "text": "Outlander by Diana Gabaldon is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2014,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC and NCIS on CBS share the crown as top-rated U.S. TV shows of the 2013-14 season just ended."
+        },
+        {
+          "year": 2015,
+          "kind": "song",
+          "text": "\"Can't Feel My Face\" by The Weeknd is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2015,
+          "kind": "movie",
+          "text": "The Perfect Guy is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2015,
+          "kind": "book",
+          "text": "Friction by Sandra Brown is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2015,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2014-15 season."
+        },
+        {
+          "year": 2016,
+          "kind": "song",
+          "text": "\"Closer\" by The Chainsmokers featuring Halsey is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2016,
+          "kind": "movie",
+          "text": "Sully is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2016,
+          "kind": "book",
+          "text": "The Girl on the Train by Paula Hawkins is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2016,
+          "kind": "tv",
+          "text": "NCIS on CBS is the reigning top-rated show on U.S. TV after winning the 2015-16 season."
+        },
+        {
+          "year": 2017,
+          "kind": "song",
+          "text": "\"Despacito\" by Luis Fonsi and Daddy Yankee featuring Justin Bieber is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2017,
+          "kind": "movie",
+          "text": "It is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2017,
+          "kind": "book",
+          "text": "Seeing Red by Sandra Brown is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2017,
+          "kind": "tv",
+          "text": "The Big Bang Theory on CBS is the reigning top-rated show on U.S. TV after winning the 2016-17 season."
+        },
+        {
+          "year": 2018,
+          "kind": "song",
+          "text": "\"In My Feelings\" by Drake is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2018,
+          "kind": "movie",
+          "text": "The Nun is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2018,
+          "kind": "book",
+          "text": "Crazy Rich Asians by Kevin Kwan is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2018,
+          "kind": "tv",
+          "text": "The Big Bang Theory on CBS is the reigning top-rated show on U.S. TV after winning the 2017-18 season."
+        },
+        {
+          "year": 2019,
+          "kind": "song",
+          "text": "\"Truth Hurts\" by Lizzo is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2019,
+          "kind": "movie",
+          "text": "It Chapter Two is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2019,
+          "kind": "book",
+          "text": "Where the Crawdads Sing by Delia Owens is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2019,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2018-19 season."
+        },
+        {
+          "year": 2020,
+          "kind": "song",
+          "text": "\"Dynamite\" by BTS is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2020,
+          "kind": "movie",
+          "text": "Tenet is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2020,
+          "kind": "book",
+          "text": "Royal by Danielle Steel is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2020,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2019-20 season."
+        },
+        {
+          "year": 2021,
+          "kind": "event",
+          "text": "El Salvador becomes the first country to make Bitcoin legal tender."
+        },
+        {
+          "year": 2021,
+          "kind": "song",
+          "text": "\"Butter\" by BTS is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2021,
+          "kind": "movie",
+          "text": "Shang-Chi and the Legend of the Ten Rings is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2021,
+          "kind": "book",
+          "text": "Bloodless by Douglas Preston and Lincoln Child is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2021,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2020-21 season."
+        },
+        {
+          "year": 2022,
+          "kind": "song",
+          "text": "\"As It Was\" by Harry Styles is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2022,
+          "kind": "movie",
+          "text": "Barbarian is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2022,
+          "kind": "book",
+          "text": "Where the Crawdads Sing by Delia Owens is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2022,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2021-22 season."
+        },
+        {
+          "year": 2023,
+          "kind": "song",
+          "text": "\"I Remember Everything\" by Zach Bryan featuring Kacey Musgraves is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2023,
+          "kind": "movie",
+          "text": "The Nun II is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2023,
+          "kind": "book",
+          "text": "Tom Lake by Ann Patchett is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2023,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2022-23 season."
+        },
+        {
+          "year": 2024,
+          "kind": "song",
+          "text": "\"A Bar Song (Tipsy)\" by Shaboozey is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2024,
+          "kind": "movie",
+          "text": "Beetlejuice Beetlejuice is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2024,
+          "kind": "book",
+          "text": "It Ends with Us by Colleen Hoover is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2024,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2023-24 season."
+        },
+        {
+          "year": 2025,
+          "kind": "song",
+          "text": "\"Golden\" by Huntrix of KPop Demon Hunters is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2025,
+          "kind": "movie",
+          "text": "The Conjuring: Last Rites is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2025,
+          "kind": "book",
+          "text": "Quicksilver by Callie Hart is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2025,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2024-25 season."
+        },
+        {
+          "year": 2026,
+          "kind": "song",
+          "text": "\"Choosin' Texas\" by Ella Langley is No. 1 on the Billboard Hot 100."
+        },
+        {
+          "year": 2026,
+          "kind": "movie",
+          "text": "Practical Magic 2 is the No. 1 movie at the U.S. box office."
+        },
+        {
+          "year": 2026,
+          "kind": "book",
+          "text": "Theo of Golden by Allen Levi is the No. 1 fiction book on The New York Times best-seller list."
+        },
+        {
+          "year": 2026,
+          "kind": "tv",
+          "text": "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2025-26 season."
+        }
+      ]
+    }
+  }
+}

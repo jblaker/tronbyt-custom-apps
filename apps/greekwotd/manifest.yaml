@@ -1,0 +1,17 @@
+---
+id: greek-wotd
+name: Greek WOTD
+summary: Greek word of the day
+desc: Shows a B1/B2 level Greek word each day of the year, then reveals its English meaning underneath after a short delay. Through the day it rotates through other forms of the word, such as verb conjugations, plurals, related words and example phrases. 365 words in all, with nouns shown alongside their article.
+author: Niki Blaker
+fileName: greek_wotd.star
+packageName: greekwotd
+recommendedInterval: 5
+supports2x: true
+supports64x64: true
+category: education
+tags:
+  - language
+  - greek
+  - education
+published: '2026-11-03T00:00:00Z'

@@ -1,0 +1,866 @@
+"""
+Applet: Two Day Trivia
+Summary: Trivia from May 21 & Sep 7
+Description: Scrolls history from May 21 and September 7: famous events, birthdays and other moments from any year. It alternates between the two dates and works through every fact before repeating.
+Author: Niki Blaker
+"""
+
+load("cache.star", "cache")
+load("encoding/json.star", "json")
+load("http.star", "http")
+load("render.star", "canvas", "render")
+load("schema.star", "schema")
+load("time.star", "time")
+
+WIDTH, HEIGHT = canvas.size()
+SCALE = 2 if canvas.is2x() else 1
+
+def is_square():
+    w, h = canvas.size()
+    return h == w
+
+# Facts are loaded from FACTS_URL so the list can be updated without changing
+# the app. The lists below are a built-in copy, used whenever the hosted file
+# can't be fetched or a date in it has no usable facts.
+FACTS_URL = "https://dev.jeremyblaker.com/niki/two_day_trivia_facts.json"
+FACTS_TTL = 60 * 60 * 6
+
+# Each fact is (year, kind, text). Kinds: "event", "born", "died", "song", "movie", "book", "tv".
+# Songs are the Billboard Hot 100 No. 1 for the chart week containing the date;
+# movies are the No. 1 film at the U.S. box office for that week.
+MAY_21 = [
+    (996, "event", "Sixteen-year-old Otto III is crowned Holy Roman Emperor."),
+    (1471, "born", "Albrecht Durer, master of Renaissance painting and engraving, is born in Nuremberg."),
+    (1502, "event", "Portuguese navigator Joao da Nova discovers the remote Atlantic island of Saint Helena."),
+    (1527, "born", "Philip II, the king who sent the Spanish Armada against England, is born."),
+    (1542, "died", "Explorer Hernando de Soto dies on the banks of the Mississippi River."),
+    (1674, "event", "Polish nobles elect war hero John Sobieski as King of Poland."),
+    (1688, "born", "Alexander Pope, the poet who wrote \"to err is human, to forgive divine\", is born."),
+    (1703, "event", "Daniel Defoe is jailed for seditious libel, years before he writes Robinson Crusoe."),
+    (1780, "born", "Elizabeth Fry, the prison reformer once pictured on England's 5 pound note, is born."),
+    (1792, "born", "Gaspard-Gustave de Coriolis, namesake of the Coriolis effect, is born in Paris."),
+    (1799, "event", "Napoleon gives up his two-month siege of Acre, a turning point in his Egypt campaign."),
+    (1799, "born", "Mary Anning, the pioneering fossil hunter of England's Jurassic Coast, is born."),
+    (1809, "event", "The Battle of Aspern-Essling begins, soon handing Napoleon his first major defeat in a decade."),
+    (1832, "event", "The first Democratic National Convention opens in Baltimore, Maryland."),
+    (1844, "born", "Henri Rousseau, the self-taught painter of dreamlike jungles, is born in France."),
+    (1850, "born", "Giuseppe Mercalli, whose scale measures how strongly earthquakes are felt, is born."),
+    (1851, "event", "Colombia abolishes slavery."),
+    (1860, "born", "Willem Einthoven, inventor of the electrocardiogram (ECG), is born."),
+    (1863, "event", "The Seventh-day Adventist Church is formally organized in Battle Creek, Michigan."),
+    (1864, "event", "The Ionian Islands, including Corfu, are reunited with Greece."),
+    (1871, "event", "Europe's first mountain rack railway opens on Mount Rigi in Switzerland."),
+    (1873, "born", "Hans Berger, the inventor of the EEG brainwave recording, is born in Germany."),
+    (1881, "event", "Clara Barton founds the American Red Cross."),
+    (1894, "event", "Queen Victoria officially opens the Manchester Ship Canal."),
+    (1898, "born", "Armand Hammer, the oil tycoon behind Occidental Petroleum, is born in New York City."),
+    (1902, "born", "Marcel Breuer, Bauhaus designer of the tubular steel Wassily chair, is born."),
+    (1904, "event", "FIFA, the world governing body of soccer, is founded in Paris."),
+    (1904, "born", "Fats Waller, jazz pianist and composer of \"Ain't Misbehavin'\", is born in New York City."),
+    (1911, "event", "The Treaty of Ciudad Juarez ends the first phase of the Mexican Revolution."),
+    (1916, "event", "Britain sets its clocks forward for the first time as British Summer Time begins."),
+    (1916, "born", "Harold Robbins, best-selling author of The Carpetbaggers, is born in New York City."),
+    (1917, "event", "The Imperial War Graves Commission is founded to care for the graves of WWI soldiers."),
+    (1917, "event", "The Great Atlanta Fire burns 300 acres and destroys nearly 2,000 homes."),
+    (1917, "born", "Raymond Burr, TV's Perry Mason and Ironside, is born in British Columbia."),
+    (1921, "born", "Andrei Sakharov, Soviet physicist and Nobel Peace Prize winner, is born in Moscow."),
+    (1921, "born", "Sandy Douglas, who made OXO, one of the first video games, is born in England."),
+    (1925, "event", "Busoni's opera Doktor Faust, left unfinished at his death, premieres in Dresden."),
+    (1927, "event", "Charles Lindbergh lands in Paris after the first solo nonstop flight across the Atlantic."),
+    (1932, "event", "Amelia Earhart lands in a Northern Ireland pasture, the first woman to fly solo across the Atlantic."),
+    (1934, "event", "Oskaloosa, Iowa, becomes the first U.S. town to fingerprint all of its citizens."),
+    (1935, "died", "Jane Addams, the first American woman to win the Nobel Peace Prize, dies in Chicago."),
+    (1937, "event", "The Soviet station North Pole-1 becomes the first research camp on drifting Arctic ice."),
+    (1939, "event", "King George VI unveils the Canadian National War Memorial in Ottawa."),
+    (1941, "born", "Ronald Isley, lead singer of The Isley Brothers, is born in Cincinnati."),
+    (1945, "event", "Humphrey Bogart marries Lauren Bacall, his co-star in To Have and Have Not."),
+    (1948, "born", "Leo Sayer, the singer of \"You Make Me Feel Like Dancing\", is born in England."),
+    (1951, "event", "The Ninth Street Show opens in New York, a coming-out party for abstract expressionism."),
+    (1951, "born", "Al Franken, comedian, writer and U.S. Senator, is born in New York City."),
+    (1952, "born", "Mr. T, star of The A-Team and Rocky III, is born in Chicago."),
+    (1957, "born", "Judge Reinhold, actor in Fast Times at Ridgemont High and Beverly Hills Cop, is born."),
+    (1966, "born", "Lisa Edelstein, Dr. Cuddy on the TV series House, is born in New Jersey."),
+    (1972, "event", "Michelangelo's Pieta is damaged by a hammer-wielding vandal in St. Peter's Basilica."),
+    (1972, "born", "The Notorious B.I.G., one of hip-hop's greatest rappers, is born in Brooklyn."),
+    (1973, "born", "Noel Fielding, comedian of The Mighty Boosh and Great British Bake Off host, is born."),
+    (1974, "born", "Fairuza Balk, star of The Craft, is born in Point Reyes, California."),
+    (1979, "event", "Elton John becomes the first Western pop star to tour the Soviet Union, playing Leningrad."),
+    (1980, "event", "The Empire Strikes Back opens in theaters, revealing one of cinema's most famous twists."),
+    (1980, "born", "Gotye, the singer of \"Somebody That I Used to Know\", is born in Belgium."),
+    (1981, "event", "After the flop of Heaven's Gate, Transamerica sells United Artists to MGM."),
+    (1992, "event", "Robin Williams and Bette Midler are the final guests on Johnny Carson's Tonight Show."),
+    (1994, "born", "Tom Daley, British Olympic diving champion, is born in Plymouth, England."),
+    (1998, "event", "Indonesian President Suharto resigns after 31 years in power."),
+    (2000, "died", "Sir John Gielgud, one of the great Shakespearean actors, dies at 96."),
+    (2005, "event", "Kingda Ka, then the world's tallest roller coaster, opens in New Jersey."),
+    (2006, "event", "Montenegro votes for independence from its union with Serbia."),
+    (2010, "event", "Japan launches IKAROS, the first spacecraft to sail between planets on sunlight."),
+    (2011, "event", "Radio preacher Harold Camping's predicted end of the world comes and goes."),
+    (2017, "event", "Ringling Bros. and Barnum & Bailey Circus performs its final show after 146 years."),
+    (1965, "song", "\"Ticket to Ride\" by The Beatles is No. 1 on the Billboard Hot 100."),
+    (1966, "song", "\"Monday, Monday\" by The Mamas & the Papas is No. 1 on the Billboard Hot 100."),
+    (1967, "song", "\"Groovin'\" by The Young Rascals is No. 1 on the Billboard Hot 100."),
+    (1968, "song", "\"Tighten Up\" by Archie Bell & the Drells is No. 1 on the Billboard Hot 100."),
+    (1969, "song", "\"Get Back\" by The Beatles with Billy Preston is No. 1 on the Billboard Hot 100."),
+    (1970, "song", "\"American Woman\" / \"No Sugar Tonight\" by The Guess Who is No. 1 on the Billboard Hot 100."),
+    (1971, "song", "\"Joy to the World\" by Three Dog Night is No. 1 on the Billboard Hot 100."),
+    (1972, "song", "\"Oh Girl\" by The Chi-Lites is No. 1 on the Billboard Hot 100."),
+    (1973, "song", "\"Frankenstein\" by The Edgar Winter Group is No. 1 on the Billboard Hot 100."),
+    (1974, "song", "\"The Streak\" by Ray Stevens is No. 1 on the Billboard Hot 100."),
+    (1975, "song", "\"Shining Star\" by Earth, Wind & Fire is No. 1 on the Billboard Hot 100."),
+    (1976, "song", "\"Silly Love Songs\" by Wings is No. 1 on the Billboard Hot 100."),
+    (1977, "song", "\"Sir Duke\" by Stevie Wonder is No. 1 on the Billboard Hot 100."),
+    (1978, "song", "\"With a Little Luck\" by Wings is No. 1 on the Billboard Hot 100."),
+    (1979, "song", "\"Reunited\" by Peaches & Herb is No. 1 on the Billboard Hot 100."),
+    (1980, "song", "\"Call Me\" by Blondie is No. 1 on the Billboard Hot 100."),
+    (1981, "song", "\"Bette Davis Eyes\" by Kim Carnes is No. 1 on the Billboard Hot 100."),
+    (1982, "song", "\"Ebony and Ivory\" by Paul McCartney and Stevie Wonder is No. 1 on the Billboard Hot 100."),
+    (1983, "song", "\"Let's Dance\" by David Bowie is No. 1 on the Billboard Hot 100."),
+    (1984, "song", "\"Let's Hear It for the Boy\" by Deniece Williams is No. 1 on the Billboard Hot 100."),
+    (1985, "song", "\"Everything She Wants\" by Wham! is No. 1 on the Billboard Hot 100."),
+    (1986, "song", "\"Greatest Love of All\" by Whitney Houston is No. 1 on the Billboard Hot 100."),
+    (1987, "song", "\"With or Without You\" by U2 is No. 1 on the Billboard Hot 100."),
+    (1988, "song", "\"Anything for You\" by Gloria Estefan and Miami Sound Machine is No. 1 on the Billboard Hot 100."),
+    (1989, "song", "\"Forever Your Girl\" by Paula Abdul is No. 1 on the Billboard Hot 100."),
+    (1990, "song", "\"Vogue\" by Madonna is No. 1 on the Billboard Hot 100."),
+    (1991, "song", "\"I Don't Wanna Cry\" by Mariah Carey is No. 1 on the Billboard Hot 100."),
+    (1992, "song", "\"Jump\" by Kris Kross is No. 1 on the Billboard Hot 100."),
+    (1993, "song", "\"That's the Way Love Goes\" by Janet Jackson is No. 1 on the Billboard Hot 100."),
+    (1994, "song", "\"I Swear\" by All-4-One is No. 1 on the Billboard Hot 100."),
+    (1995, "song", "\"This Is How We Do It\" by Montell Jordan is No. 1 on the Billboard Hot 100."),
+    (1996, "song", "\"Tha Crossroads\" by Bone Thugs-n-Harmony is No. 1 on the Billboard Hot 100."),
+    (1997, "song", "\"MMMBop\" by Hanson is No. 1 on the Billboard Hot 100."),
+    (1998, "song", "\"My All\" by Mariah Carey is No. 1 on the Billboard Hot 100."),
+    (1999, "song", "\"Livin' la Vida Loca\" by Ricky Martin is No. 1 on the Billboard Hot 100."),
+    (2000, "song", "\"Maria Maria\" by Santana featuring The Product G&B is No. 1 on the Billboard Hot 100."),
+    (2001, "song", "\"All for You\" by Janet Jackson is No. 1 on the Billboard Hot 100."),
+    (2002, "song", "\"Foolish\" by Ashanti is No. 1 on the Billboard Hot 100."),
+    (2003, "song", "\"Get Busy\" by Sean Paul is No. 1 on the Billboard Hot 100."),
+    (2004, "song", "\"Burn\" by Usher is No. 1 on the Billboard Hot 100."),
+    (2005, "song", "\"Hollaback Girl\" by Gwen Stefani is No. 1 on the Billboard Hot 100."),
+    (2006, "song", "\"SOS\" by Rihanna is No. 1 on the Billboard Hot 100."),
+    (2007, "song", "\"Buy U a Drank (Shawty Snappin')\" by T-Pain featuring Yung Joc is No. 1 on the Billboard Hot 100."),
+    (2008, "song", "\"Take a Bow\" by Rihanna is No. 1 on the Billboard Hot 100."),
+    (2009, "song", "\"Boom Boom Pow\" by The Black Eyed Peas is No. 1 on the Billboard Hot 100."),
+    (2010, "song", "\"Not Afraid\" by Eminem is No. 1 on the Billboard Hot 100."),
+    (2011, "song", "\"Rolling in the Deep\" by Adele is No. 1 on the Billboard Hot 100."),
+    (2012, "song", "\"Somebody That I Used to Know\" by Gotye featuring Kimbra is No. 1 on the Billboard Hot 100."),
+    (2013, "song", "\"Can't Hold Us\" by Macklemore & Ryan Lewis featuring Ray Dalton is No. 1 on the Billboard Hot 100."),
+    (2014, "song", "\"All of Me\" by John Legend is No. 1 on the Billboard Hot 100."),
+    (2015, "song", "\"See You Again\" by Wiz Khalifa featuring Charlie Puth is No. 1 on the Billboard Hot 100."),
+    (2016, "song", "\"One Dance\" by Drake featuring Wizkid and Kyla is No. 1 on the Billboard Hot 100."),
+    (2017, "song", "\"Despacito\" by Luis Fonsi and Daddy Yankee featuring Justin Bieber is No. 1 on the Billboard Hot 100."),
+    (2018, "song", "\"This Is America\" by Childish Gambino is No. 1 on the Billboard Hot 100."),
+    (2019, "song", "\"Old Town Road\" by Lil Nas X featuring Billy Ray Cyrus is No. 1 on the Billboard Hot 100."),
+    (2020, "song", "\"Stuck with U\" by Ariana Grande and Justin Bieber is No. 1 on the Billboard Hot 100."),
+    (2021, "song", "\"Leave the Door Open\" by Silk Sonic is No. 1 on the Billboard Hot 100."),
+    (2022, "song", "\"First Class\" by Jack Harlow is No. 1 on the Billboard Hot 100."),
+    (2023, "song", "\"Last Night\" by Morgan Wallen is No. 1 on the Billboard Hot 100."),
+    (2024, "song", "\"I Had Some Help\" by Post Malone featuring Morgan Wallen is No. 1 on the Billboard Hot 100."),
+    (2025, "song", "\"Luther\" by Kendrick Lamar and SZA is No. 1 on the Billboard Hot 100."),
+    (2026, "song", "\"Choosin' Texas\" by Ella Langley is No. 1 on the Billboard Hot 100."),
+    (1965, "movie", "The Sound of Music is the No. 1 movie at the U.S. box office."),
+    (1966, "movie", "The Sound of Music is the No. 1 movie at the U.S. box office."),
+    (1967, "movie", "Casino Royale is the No. 1 movie at the U.S. box office."),
+    (1968, "movie", "The Graduate is the No. 1 movie at the U.S. box office."),
+    (1969, "movie", "Oliver! is the No. 1 movie at the U.S. box office."),
+    (1970, "movie", "Airport is the No. 1 movie at the U.S. box office."),
+    (1971, "movie", "Sweet Sweetback's Baadasssss Song is the No. 1 movie at the U.S. box office."),
+    (1972, "movie", "The Godfather is the No. 1 movie at the U.S. box office."),
+    (1973, "movie", "Last Tango in Paris is the No. 1 movie at the U.S. box office."),
+    (1974, "movie", "The Sting is the No. 1 movie at the U.S. box office."),
+    (1975, "movie", "The Happy Hooker is the No. 1 movie at the U.S. box office."),
+    (1976, "movie", "The Missouri Breaks is the No. 1 movie at the U.S. box office."),
+    (1977, "movie", "The Greatest is the No. 1 movie at the U.S. box office."),
+    (1978, "movie", "The Greek Tycoon is the No. 1 movie at the U.S. box office."),
+    (1979, "movie", "Manhattan is the No. 1 movie at the U.S. box office."),
+    (1980, "movie", "Friday the 13th is the No. 1 movie at the U.S. box office."),
+    (1981, "movie", "Bustin' Loose is the No. 1 movie at the U.S. box office."),
+    (1982, "movie", "Conan the Barbarian is the No. 1 movie at the U.S. box office."),
+    (1983, "movie", "Spacehunter: Adventures in the Forbidden Zone is the No. 1 movie at the U.S. box office."),
+    (1984, "movie", "Indiana Jones and the Temple of Doom is the No. 1 movie at the U.S. box office."),
+    (1985, "movie", "Rambo: First Blood Part II is the No. 1 movie at the U.S. box office."),
+    (1986, "movie", "Cobra is the No. 1 movie at the U.S. box office."),
+    (1987, "movie", "Beverly Hills Cop II is the No. 1 movie at the U.S. box office."),
+    (1988, "movie", "Willow is the No. 1 movie at the U.S. box office."),
+    (1989, "movie", "See No Evil, Hear No Evil is the No. 1 movie at the U.S. box office."),
+    (1990, "movie", "Back to the Future Part III is the No. 1 movie at the U.S. box office."),
+    (1991, "movie", "Backdraft is the No. 1 movie at the U.S. box office."),
+    (1992, "movie", "Lethal Weapon 3 is the No. 1 movie at the U.S. box office."),
+    (1993, "movie", "Sliver is the No. 1 movie at the U.S. box office."),
+    (1994, "movie", "Maverick is the No. 1 movie at the U.S. box office."),
+    (1995, "movie", "Die Hard with a Vengeance is the No. 1 movie at the U.S. box office."),
+    (1996, "movie", "Mission: Impossible is the No. 1 movie at the U.S. box office."),
+    (1997, "movie", "The Lost World: Jurassic Park is the No. 1 movie at the U.S. box office."),
+    (1998, "movie", "Godzilla is the No. 1 movie at the U.S. box office."),
+    (1999, "movie", "Star Wars: Episode I - The Phantom Menace is the No. 1 movie at the U.S. box office."),
+    (2000, "movie", "Dinosaur is the No. 1 movie at the U.S. box office."),
+    (2001, "movie", "Pearl Harbor is the No. 1 movie at the U.S. box office."),
+    (2002, "movie", "Star Wars: Episode II - Attack of the Clones is the No. 1 movie at the U.S. box office."),
+    (2003, "movie", "Bruce Almighty is the No. 1 movie at the U.S. box office."),
+    (2004, "movie", "Shrek 2 is the No. 1 movie at the U.S. box office."),
+    (2005, "movie", "Star Wars: Episode III - Revenge of the Sith is the No. 1 movie at the U.S. box office."),
+    (2006, "movie", "The Da Vinci Code is the No. 1 movie at the U.S. box office."),
+    (2007, "movie", "Pirates of the Caribbean: At World's End is the No. 1 movie at the U.S. box office."),
+    (2008, "movie", "Indiana Jones and the Kingdom of the Crystal Skull is the No. 1 movie at the U.S. box office."),
+    (2009, "movie", "Night at the Museum: Battle of the Smithsonian is the No. 1 movie at the U.S. box office."),
+    (2010, "movie", "Shrek Forever After is the No. 1 movie at the U.S. box office."),
+    (2011, "movie", "Pirates of the Caribbean: On Stranger Tides is the No. 1 movie at the U.S. box office."),
+    (2012, "movie", "Men in Black 3 is the No. 1 movie at the U.S. box office."),
+    (2013, "movie", "Fast & Furious 6 is the No. 1 movie at the U.S. box office."),
+    (2014, "movie", "X-Men: Days of Future Past is the No. 1 movie at the U.S. box office."),
+    (2015, "movie", "Tomorrowland is the No. 1 movie at the U.S. box office."),
+    (2016, "movie", "The Angry Birds Movie is the No. 1 movie at the U.S. box office."),
+    (2017, "movie", "Alien: Covenant is the No. 1 movie at the U.S. box office."),
+    (2018, "movie", "Solo: A Star Wars Story is the No. 1 movie at the U.S. box office."),
+    (2019, "movie", "Aladdin is the No. 1 movie at the U.S. box office."),
+    (2020, "movie", "Most U.S. movie theaters are closed by the COVID-19 pandemic, so there is no official No. 1 movie."),
+    (2021, "movie", "Spiral is the No. 1 movie at the U.S. box office."),
+    (2022, "movie", "Doctor Strange in the Multiverse of Madness is the No. 1 movie at the U.S. box office."),
+    (2023, "movie", "Fast X is the No. 1 movie at the U.S. box office."),
+    (2024, "movie", "Furiosa: A Mad Max Saga is the No. 1 movie at the U.S. box office."),
+    (2025, "movie", "Lilo & Stitch is the No. 1 movie at the U.S. box office."),
+    (2026, "movie", "Star Wars: The Mandalorian and Grogu is the No. 1 movie at the U.S. box office."),
+    (1965, "book", "Up the Down Staircase by Bel Kaufman is the No. 1 fiction book on The New York Times best-seller list."),
+    (1966, "book", "Valley of the Dolls by Jacqueline Susann is the No. 1 fiction book on The New York Times best-seller list."),
+    (1967, "book", "The Arrangement by Elia Kazan is the No. 1 fiction book on The New York Times best-seller list."),
+    (1968, "book", "Airport by Arthur Hailey is the No. 1 fiction book on The New York Times best-seller list."),
+    (1969, "book", "Portnoy's Complaint by Philip Roth is the No. 1 fiction book on The New York Times best-seller list."),
+    (1970, "book", "Love Story by Erich Segal is the No. 1 fiction book on The New York Times best-seller list."),
+    (1971, "book", "The Passions of the Mind by Irving Stone is the No. 1 fiction book on The New York Times best-seller list."),
+    (1972, "book", "The Winds of War by Herman Wouk is the No. 1 fiction book on The New York Times best-seller list."),
+    (1973, "book", "Once Is Not Enough by Jacqueline Susann is the No. 1 fiction book on The New York Times best-seller list."),
+    (1974, "book", "Watership Down by Richard Adams is the No. 1 fiction book on The New York Times best-seller list."),
+    (1975, "book", "The Moneychangers by Arthur Hailey is the No. 1 fiction book on The New York Times best-seller list."),
+    (1976, "book", "1876 by Gore Vidal is the No. 1 fiction book on The New York Times best-seller list."),
+    (1977, "book", "Oliver's Story by Erich Segal is the No. 1 fiction book on The New York Times best-seller list."),
+    (1978, "book", "Bloodline by Sidney Sheldon is the No. 1 fiction book on The New York Times best-seller list."),
+    (1979, "book", "The Matarese Circle by Robert Ludlum is the No. 1 fiction book on The New York Times best-seller list."),
+    (1980, "book", "The Bourne Identity by Robert Ludlum is the No. 1 fiction book on The New York Times best-seller list."),
+    (1981, "book", "Noble House by James Clavell is the No. 1 fiction book on The New York Times best-seller list."),
+    (1982, "book", "The Parsifal Mosaic by Robert Ludlum is the No. 1 fiction book on The New York Times best-seller list."),
+    (1983, "book", "The Little Drummer Girl by John le Carre is the No. 1 fiction book on The New York Times best-seller list."),
+    (1984, "book", "The Aquitaine Progression by Robert Ludlum is the No. 1 fiction book on The New York Times best-seller list."),
+    (1985, "book", "Thinner by Richard Bachman (Stephen King) is the No. 1 fiction book on The New York Times best-seller list."),
+    (1986, "book", "A Perfect Spy by John le Carre is the No. 1 fiction book on The New York Times best-seller list."),
+    (1987, "book", "Fine Things by Danielle Steel is the No. 1 fiction book on The New York Times best-seller list."),
+    (1988, "book", "Zoya by Danielle Steel is the No. 1 fiction book on The New York Times best-seller list."),
+    (1989, "book", "The Satanic Verses by Salman Rushdie is the No. 1 fiction book on The New York Times best-seller list."),
+    (1990, "book", "The Stand by Stephen King is the No. 1 fiction book on The New York Times best-seller list."),
+    (1991, "book", "Loves Music, Loves to Dance by Mary Higgins Clark is the No. 1 fiction book on The New York Times best-seller list."),
+    (1992, "book", "Jewels by Danielle Steel is the No. 1 fiction book on The New York Times best-seller list."),
+    (1993, "book", "The Bridges of Madison County by Robert James Waller is the No. 1 fiction book on The New York Times best-seller list."),
+    (1994, "book", "The Celestine Prophecy by James Redfield is the No. 1 fiction book on The New York Times best-seller list."),
+    (1995, "book", "The Rainmaker by John Grisham is the No. 1 fiction book on The New York Times best-seller list."),
+    (1996, "book", "How Stella Got Her Groove Back by Terry McMillan is the No. 1 fiction book on The New York Times best-seller list."),
+    (1997, "book", "Pretend You Don't See Her by Mary Higgins Clark is the No. 1 fiction book on The New York Times best-seller list."),
+    (1998, "book", "You Belong to Me by Mary Higgins Clark is the No. 1 fiction book on The New York Times best-seller list."),
+    (1999, "book", "We'll Meet Again by Mary Higgins Clark is the No. 1 fiction book on The New York Times best-seller list."),
+    (2000, "book", "Before I Say Good-Bye by Mary Higgins Clark is the No. 1 fiction book on The New York Times best-seller list."),
+    (2001, "book", "On the Street Where You Live by Mary Higgins Clark is the No. 1 fiction book on The New York Times best-seller list."),
+    (2002, "book", "The Shelters of Stone by Jean M. Auel is the No. 1 fiction book on The New York Times best-seller list."),
+    (2003, "book", "Armageddon by Tim LaHaye and Jerry B. Jenkins is the No. 1 fiction book on The New York Times best-seller list."),
+    (2004, "book", "The Da Vinci Code by Dan Brown is the No. 1 fiction book on The New York Times best-seller list."),
+    (2005, "book", "True Believer by Nicholas Sparks is the No. 1 fiction book on The New York Times best-seller list."),
+    (2006, "book", "Beach Road by James Patterson and Peter de Jonge is the No. 1 fiction book on The New York Times best-seller list."),
+    (2007, "book", "Simple Genius by David Baldacci is the No. 1 fiction book on The New York Times best-seller list."),
+    (2008, "book", "Sundays at Tiffany's by James Patterson and Gabrielle Charbonnet is the No. 1 fiction book on The New York Times best-seller list."),
+    (2009, "book", "8th Confession by James Patterson and Maxine Paetro is the No. 1 fiction book on The New York Times best-seller list."),
+    (2010, "book", "The 9th Judgment by James Patterson and Maxine Paetro is the No. 1 fiction book on The New York Times best-seller list."),
+    (2011, "book", "The Sixth Man by David Baldacci is the No. 1 fiction book on The New York Times best-seller list."),
+    (2012, "book", "Fifty Shades of Grey by E. L. James is the No. 1 fiction book on The New York Times best-seller list."),
+    (2013, "book", "12th of Never by James Patterson and Maxine Paetro is the No. 1 fiction book on The New York Times best-seller list."),
+    (2014, "book", "The Target by David Baldacci is the No. 1 fiction book on The New York Times best-seller list."),
+    (2015, "book", "Gathering Prey by John Sandford is the No. 1 fiction book on The New York Times best-seller list."),
+    (2016, "book", "Extreme Prey by John Sandford is the No. 1 fiction book on The New York Times best-seller list."),
+    (2017, "book", "16th Seduction by James Patterson and Maxine Paetro is the No. 1 fiction book on The New York Times best-seller list."),
+    (2018, "book", "The 17th Suspect by James Patterson and Maxine Paetro is the No. 1 fiction book on The New York Times best-seller list."),
+    (2019, "book", "18th Abduction by James Patterson and Maxine Paetro is the No. 1 fiction book on The New York Times best-seller list."),
+    (2020, "book", "Camino Winds by John Grisham is the No. 1 fiction book on The New York Times best-seller list."),
+    (2021, "book", "Sooley by John Grisham is the No. 1 fiction book on The New York Times best-seller list."),
+    (2022, "book", "It Ends with Us by Colleen Hoover is the No. 1 fiction book on The New York Times best-seller list."),
+    (2023, "book", "The 23rd Midnight by James Patterson and Maxine Paetro is the No. 1 fiction book on The New York Times best-seller list."),
+    (2024, "book", "King of Sloth by Ana Huang is the No. 1 fiction book on The New York Times best-seller list."),
+    (2025, "book", "25 Alive by James Patterson and Maxine Paetro is the No. 1 fiction book on The New York Times best-seller list."),
+    (2026, "book", "Theo of Golden by Allen Levi is the No. 1 fiction book on The New York Times best-seller list."),
+    (1965, "tv", "Bonanza on NBC is finishing the 1964-65 season as the top-rated show on U.S. TV."),
+    (1966, "tv", "Bonanza on NBC is finishing the 1965-66 season as the top-rated show on U.S. TV."),
+    (1967, "tv", "Bonanza on NBC is finishing the 1966-67 season as the top-rated show on U.S. TV."),
+    (1968, "tv", "The Andy Griffith Show on CBS is finishing the 1967-68 season as the top-rated show on U.S. TV."),
+    (1969, "tv", "Rowan & Martin's Laugh-In on NBC is finishing the 1968-69 season as the top-rated show on U.S. TV."),
+    (1970, "tv", "Rowan & Martin's Laugh-In on NBC is finishing the 1969-70 season as the top-rated show on U.S. TV."),
+    (1971, "tv", "Marcus Welby, M.D. on ABC is finishing the 1970-71 season as the top-rated show on U.S. TV."),
+    (1972, "tv", "All in the Family on CBS is finishing the 1971-72 season as the top-rated show on U.S. TV."),
+    (1973, "tv", "All in the Family on CBS is finishing the 1972-73 season as the top-rated show on U.S. TV."),
+    (1974, "tv", "All in the Family on CBS is finishing the 1973-74 season as the top-rated show on U.S. TV."),
+    (1975, "tv", "All in the Family on CBS is finishing the 1974-75 season as the top-rated show on U.S. TV."),
+    (1976, "tv", "All in the Family on CBS is finishing the 1975-76 season as the top-rated show on U.S. TV."),
+    (1977, "tv", "Happy Days on ABC is finishing the 1976-77 season as the top-rated show on U.S. TV."),
+    (1978, "tv", "Laverne & Shirley on ABC is finishing the 1977-78 season as the top-rated show on U.S. TV."),
+    (1979, "tv", "Laverne & Shirley on ABC is finishing the 1978-79 season as the top-rated show on U.S. TV."),
+    (1980, "tv", "60 Minutes on CBS is finishing the 1979-80 season as the top-rated show on U.S. TV."),
+    (1981, "tv", "Dallas on CBS is finishing the 1980-81 season as the top-rated show on U.S. TV."),
+    (1982, "tv", "Dallas on CBS is finishing the 1981-82 season as the top-rated show on U.S. TV."),
+    (1983, "tv", "60 Minutes on CBS is finishing the 1982-83 season as the top-rated show on U.S. TV."),
+    (1984, "tv", "Dallas on CBS is finishing the 1983-84 season as the top-rated show on U.S. TV."),
+    (1985, "tv", "Dynasty on ABC is finishing the 1984-85 season as the top-rated show on U.S. TV."),
+    (1986, "tv", "The Cosby Show on NBC is finishing the 1985-86 season as the top-rated show on U.S. TV."),
+    (1987, "tv", "The Cosby Show on NBC is finishing the 1986-87 season as the top-rated show on U.S. TV."),
+    (1988, "tv", "The Cosby Show on NBC is finishing the 1987-88 season as the top-rated show on U.S. TV."),
+    (1989, "tv", "The Cosby Show on NBC is finishing the 1988-89 season as the top-rated show on U.S. TV."),
+    (1990, "tv", "The Cosby Show on NBC and Roseanne on ABC are finishing the 1989-90 season tied as the top-rated shows on U.S. TV."),
+    (1991, "tv", "Cheers on NBC is finishing the 1990-91 season as the top-rated show on U.S. TV."),
+    (1992, "tv", "60 Minutes on CBS is finishing the 1991-92 season as the top-rated show on U.S. TV."),
+    (1993, "tv", "60 Minutes on CBS is finishing the 1992-93 season as the top-rated show on U.S. TV."),
+    (1994, "tv", "60 Minutes on CBS is finishing the 1993-94 season as the top-rated show on U.S. TV."),
+    (1995, "tv", "Seinfeld on NBC is finishing the 1994-95 season as the top-rated show on U.S. TV."),
+    (1996, "tv", "ER on NBC is finishing the 1995-96 season as the top-rated show on U.S. TV."),
+    (1997, "tv", "ER on NBC is finishing the 1996-97 season as the top-rated show on U.S. TV."),
+    (1998, "tv", "Seinfeld on NBC is finishing the 1997-98 season as the top-rated show on U.S. TV."),
+    (1999, "tv", "ER on NBC is finishing the 1998-99 season as the top-rated show on U.S. TV."),
+    (2000, "tv", "Who Wants to Be a Millionaire on ABC is finishing the 1999-2000 season as the top-rated show on U.S. TV."),
+    (2001, "tv", "Survivor on CBS is finishing the 2000-01 season as the top-rated show on U.S. TV."),
+    (2002, "tv", "Friends on NBC is finishing the 2001-02 season as the top-rated show on U.S. TV."),
+    (2003, "tv", "CSI: Crime Scene Investigation on CBS is finishing the 2002-03 season as the top-rated show on U.S. TV."),
+    (2004, "tv", "CSI: Crime Scene Investigation on CBS is finishing the 2003-04 season as the top-rated show on U.S. TV."),
+    (2005, "tv", "CSI: Crime Scene Investigation on CBS is finishing the 2004-05 season as the top-rated show on U.S. TV."),
+    (2006, "tv", "American Idol on FOX is finishing the 2005-06 season as the top-rated show on U.S. TV."),
+    (2007, "tv", "American Idol on FOX is finishing the 2006-07 season as the top-rated show on U.S. TV."),
+    (2008, "tv", "American Idol on FOX is finishing the 2007-08 season as the top-rated show on U.S. TV."),
+    (2009, "tv", "American Idol on FOX is finishing the 2008-09 season as the top-rated show on U.S. TV."),
+    (2010, "tv", "American Idol on FOX is finishing the 2009-10 season as the top-rated show on U.S. TV."),
+    (2011, "tv", "American Idol on FOX is finishing the 2010-11 season as the top-rated show on U.S. TV."),
+    (2012, "tv", "Sunday Night Football on NBC is finishing the 2011-12 season as the top-rated show on U.S. TV."),
+    (2013, "tv", "NCIS on CBS is finishing the 2012-13 season as the top-rated show on U.S. TV."),
+    (2014, "tv", "Sunday Night Football on NBC and NCIS on CBS are finishing the 2013-14 season tied as the top-rated shows on U.S. TV."),
+    (2015, "tv", "Sunday Night Football on NBC is finishing the 2014-15 season as the top-rated show on U.S. TV."),
+    (2016, "tv", "NCIS on CBS is finishing the 2015-16 season as the top-rated show on U.S. TV."),
+    (2017, "tv", "The Big Bang Theory on CBS is finishing the 2016-17 season as the top-rated show on U.S. TV."),
+    (2018, "tv", "The Big Bang Theory on CBS is finishing the 2017-18 season as the top-rated show on U.S. TV."),
+    (2019, "tv", "Sunday Night Football on NBC is finishing the 2018-19 season as the top-rated show on U.S. TV."),
+    (2020, "tv", "Sunday Night Football on NBC is finishing the 2019-20 season as the top-rated show on U.S. TV."),
+    (2021, "tv", "Sunday Night Football on NBC is finishing the 2020-21 season as the top-rated show on U.S. TV."),
+    (2022, "tv", "Sunday Night Football on NBC is finishing the 2021-22 season as the top-rated show on U.S. TV."),
+    (2023, "tv", "Sunday Night Football on NBC is finishing the 2022-23 season as the top-rated show on U.S. TV."),
+    (2024, "tv", "Sunday Night Football on NBC is finishing the 2023-24 season as the top-rated show on U.S. TV."),
+    (2025, "tv", "Sunday Night Football on NBC is finishing the 2024-25 season as the top-rated show on U.S. TV."),
+    (2026, "tv", "Sunday Night Football on NBC is finishing the 2025-26 season as the top-rated show on U.S. TV."),
+]
+
+SEP_7 = [
+    (1191, "event", "Richard the Lionheart defeats Saladin at the Battle of Arsuf during the Third Crusade."),
+    (1228, "event", "Emperor Frederick II lands at Acre, starting the Sixth Crusade."),
+    (1303, "event", "Agents of King Philip IV of France take Pope Boniface VIII prisoner."),
+    (1533, "born", "Queen Elizabeth I of England is born at Greenwich Palace."),
+    (1565, "event", "Spain's \"great relief\" force arrives to help break the Great Siege of Malta."),
+    (1630, "event", "The Puritan settlement of Trimountaine is renamed Boston."),
+    (1695, "event", "Pirate Henry Every seizes the treasure ship Ganj-i-Sawai, one of history's richest raids."),
+    (1707, "born", "Comte de Buffon, French naturalist who inspired generations of biologists, is born."),
+    (1726, "born", "Francois-Andre Philidor, the best chess player of his era and an opera composer, is born."),
+    (1776, "event", "The Turtle makes history's first submarine attack, targeting HMS Eagle in New York Harbor."),
+    (1812, "event", "Napoleon's army fights the Russians at Borodino, the bloodiest battle of the Napoleonic Wars."),
+    (1813, "event", "The nickname \"Uncle Sam\" for the United States first appears in print, in the Troy Post."),
+    (1815, "born", "John McDouall Stuart, the explorer who crossed Australia from south to north, is born."),
+    (1822, "event", "Prince Pedro declares Brazil's independence from Portugal."),
+    (1829, "born", "August Kekule, the chemist who discovered the ring shape of benzene, is born."),
+    (1855, "born", "William Friese-Greene, a pioneer of motion picture cameras, is born in Bristol."),
+    (1856, "event", "Finland's Saimaa Canal opens, linking Lake Saimaa to the Gulf of Finland."),
+    (1860, "event", "Giuseppe Garibaldi enters Naples on his campaign to unify Italy."),
+    (1860, "born", "Grandma Moses, who began painting in her late 70s and became a famous folk artist, is born."),
+    (1867, "born", "J. P. Morgan Jr., banker and heir to the Morgan fortune, is born."),
+    (1876, "event", "Jesse James's gang tries to rob a bank in Northfield, Minnesota, but armed townsfolk drive them off."),
+    (1887, "born", "Edith Sitwell, the eccentric English poet, is born in Scarborough."),
+    (1901, "event", "The Boxer Protocol is signed, ending the Boxer Rebellion in China."),
+    (1906, "event", "Alberto Santos-Dumont flies his 14-bis airplane for the first time, near Paris."),
+    (1907, "event", "The Cunard liner Lusitania sets sail from Liverpool to New York on her maiden voyage."),
+    (1908, "born", "Michael DeBakey, the heart surgery pioneer, is born in Lake Charles, Louisiana."),
+    (1909, "born", "Elia Kazan, director of On the Waterfront and A Streetcar Named Desire, is born."),
+    (1911, "event", "Poet Guillaume Apollinaire is jailed on suspicion of stealing the Mona Lisa. He was innocent."),
+    (1912, "born", "David Packard, co-founder of Hewlett-Packard, is born in Pueblo, Colorado."),
+    (1914, "born", "James Van Allen, discoverer of Earth's Van Allen radiation belts, is born in Iowa."),
+    (1917, "born", "Jacob Lawrence, the painter of the celebrated Migration Series, is born."),
+    (1921, "event", "Atlantic City hosts the first Miss America Pageant."),
+    (1923, "event", "The International Criminal Police Commission, today known as Interpol, is founded."),
+    (1923, "born", "Peter Lawford, actor and member of the Rat Pack, is born in London."),
+    (1925, "born", "Laura Ashley, the designer famous for floral prints, is born in Wales."),
+    (1926, "born", "Don Messick, the original voice of Scooby-Doo, is born in Buffalo, New York."),
+    (1927, "event", "Philo Farnsworth transmits the first image with an all-electronic television system."),
+    (1927, "born", "Eric Hill, the author and illustrator of the Spot the dog books, is born in London."),
+    (1930, "born", "Sonny Rollins, the legendary jazz tenor saxophonist, is born in New York City."),
+    (1930, "born", "Baudouin, King of the Belgians for 42 years, is born."),
+    (1936, "event", "The last known thylacine, the Tasmanian tiger, dies at the Hobart Zoo."),
+    (1936, "born", "Buddy Holly, rock and roll pioneer behind \"Peggy Sue\", is born in Lubbock, Texas."),
+    (1940, "event", "The Blitz begins: Germany's air force starts 57 straight nights of bombing on London."),
+    (1940, "born", "Dario Argento, the Italian master of horror films, is born in Rome."),
+    (1943, "born", "Gloria Gaynor, singer of the anthem \"I Will Survive\", is born in Newark, New Jersey."),
+    (1945, "event", "Japanese forces on Wake Island surrender to U.S. Marines."),
+    (1945, "event", "The Allies hold a victory parade in Berlin to mark the end of World War II."),
+    (1950, "born", "Julie Kavner, the voice of Marge Simpson, is born in Los Angeles."),
+    (1951, "born", "Chrissie Hynde, founder and frontwoman of The Pretenders, is born in Akron, Ohio."),
+    (1953, "event", "Nikita Khrushchev becomes leader of the Soviet Communist Party."),
+    (1954, "born", "Corbin Bernsen, star of L.A. Law and Major League, is born in Los Angeles."),
+    (1954, "born", "Michael Emerson, Ben Linus on the TV series Lost, is born in Iowa."),
+    (1956, "born", "Diane Warren, songwriter of \"I Don't Want to Miss a Thing\", is born in California."),
+    (1963, "event", "The Pro Football Hall of Fame opens in Canton, Ohio, with 17 charter members."),
+    (1964, "born", "Eazy-E, the rapper who co-founded N.W.A, is born in Compton, California."),
+    (1967, "born", "Leslie Jones, comedian and Saturday Night Live star, is born in Memphis."),
+    (1977, "event", "The U.S. and Panama sign treaties to hand the Panama Canal over to Panama."),
+    (1978, "died", "Keith Moon, The Who's legendary wild-man drummer, dies in London at age 32."),
+    (1979, "event", "ESPN launches as a 24-hour cable network devoted to sports."),
+    (1979, "event", "Chrysler asks the U.S. government for $1.5 billion to stave off bankruptcy."),
+    (1986, "event", "Desmond Tutu becomes the first Black Archbishop of Cape Town."),
+    (1987, "born", "Evan Rachel Wood, star of Westworld and Thirteen, is born in Raleigh, North Carolina."),
+    (1995, "event", "Space Shuttle Endeavour launches on mission STS-69."),
+    (1997, "event", "The F-22 Raptor stealth fighter makes its first flight."),
+    (1999, "born", "Gracie Abrams, singer-songwriter of \"I Love You, I'm Sorry\", is born in Los Angeles."),
+    (2003, "died", "Warren Zevon, the singer of \"Werewolves of London\", dies at 56."),
+    (2005, "event", "Egypt holds its first presidential election with more than one candidate."),
+    (2021, "event", "El Salvador becomes the first country to make Bitcoin legal tender."),
+    (1965, "song", "\"Help!\" by The Beatles is No. 1 on the Billboard Hot 100."),
+    (1966, "song", "\"You Can't Hurry Love\" by The Supremes is No. 1 on the Billboard Hot 100."),
+    (1967, "song", "\"Ode to Billie Joe\" by Bobbie Gentry is No. 1 on the Billboard Hot 100."),
+    (1968, "song", "\"People Got to Be Free\" by The Rascals is No. 1 on the Billboard Hot 100."),
+    (1969, "song", "\"Honky Tonk Women\" by The Rolling Stones is No. 1 on the Billboard Hot 100."),
+    (1970, "song", "\"War\" by Edwin Starr is No. 1 on the Billboard Hot 100."),
+    (1971, "song", "\"Go Away Little Girl\" by Donny Osmond is No. 1 on the Billboard Hot 100."),
+    (1972, "song", "\"Alone Again (Naturally)\" by Gilbert O'Sullivan is No. 1 on the Billboard Hot 100."),
+    (1973, "song", "\"Let's Get It On\" by Marvin Gaye is No. 1 on the Billboard Hot 100."),
+    (1974, "song", "\"(You're) Having My Baby\" by Paul Anka and Odia Coates is No. 1 on the Billboard Hot 100."),
+    (1975, "song", "\"Rhinestone Cowboy\" by Glen Campbell is No. 1 on the Billboard Hot 100."),
+    (1976, "song", "\"(Shake, Shake, Shake) Shake Your Booty\" by KC and the Sunshine Band is No. 1 on the Billboard Hot 100."),
+    (1977, "song", "\"Best of My Love\" by The Emotions is No. 1 on the Billboard Hot 100."),
+    (1978, "song", "\"Boogie Oogie Oogie\" by A Taste of Honey is No. 1 on the Billboard Hot 100."),
+    (1979, "song", "\"My Sharona\" by The Knack is No. 1 on the Billboard Hot 100."),
+    (1980, "song", "\"Upside Down\" by Diana Ross is No. 1 on the Billboard Hot 100."),
+    (1981, "song", "\"Endless Love\" by Diana Ross and Lionel Richie is No. 1 on the Billboard Hot 100."),
+    (1982, "song", "\"Hard to Say I'm Sorry\" by Chicago is No. 1 on the Billboard Hot 100."),
+    (1983, "song", "\"Maniac\" by Michael Sembello is No. 1 on the Billboard Hot 100."),
+    (1984, "song", "\"What's Love Got to Do with It\" by Tina Turner is No. 1 on the Billboard Hot 100."),
+    (1985, "song", "\"St. Elmo's Fire (Man in Motion)\" by John Parr is No. 1 on the Billboard Hot 100."),
+    (1986, "song", "\"Take My Breath Away\" by Berlin is No. 1 on the Billboard Hot 100."),
+    (1987, "song", "\"La Bamba\" by Los Lobos is No. 1 on the Billboard Hot 100."),
+    (1988, "song", "\"Sweet Child o' Mine\" by Guns N' Roses is No. 1 on the Billboard Hot 100."),
+    (1989, "song", "\"Hangin' Tough\" by New Kids on the Block is No. 1 on the Billboard Hot 100."),
+    (1990, "song", "\"Blaze of Glory\" by Jon Bon Jovi is No. 1 on the Billboard Hot 100."),
+    (1991, "song", "\"(Everything I Do) I Do It for You\" by Bryan Adams is No. 1 on the Billboard Hot 100."),
+    (1992, "song", "\"End of the Road\" by Boyz II Men is No. 1 on the Billboard Hot 100."),
+    (1993, "song", "\"Dreamlover\" by Mariah Carey is No. 1 on the Billboard Hot 100."),
+    (1994, "song", "\"I'll Make Love to You\" by Boyz II Men is No. 1 on the Billboard Hot 100."),
+    (1995, "song", "\"Gangsta's Paradise\" by Coolio featuring L.V. is No. 1 on the Billboard Hot 100."),
+    (1996, "song", "\"Macarena\" (Bayside Boys Mix)\" by Los del Rio is No. 1 on the Billboard Hot 100."),
+    (1997, "song", "\"Honey\" by Mariah Carey is No. 1 on the Billboard Hot 100."),
+    (1998, "song", "\"I Don't Want to Miss a Thing\" by Aerosmith is No. 1 on the Billboard Hot 100."),
+    (1999, "song", "\"Bailamos\" by Enrique Iglesias is No. 1 on the Billboard Hot 100."),
+    (2000, "song", "\"Doesn't Really Matter\" by Janet Jackson is No. 1 on the Billboard Hot 100."),
+    (2001, "song", "\"I'm Real (Murder Remix)\" by Jennifer Lopez featuring Ja Rule is No. 1 on the Billboard Hot 100."),
+    (2002, "song", "\"Dilemma\" by Nelly featuring Kelly Rowland is No. 1 on the Billboard Hot 100."),
+    (2003, "song", "\"Shake Ya Tailfeather\" by Nelly, P. Diddy and Murphy Lee is No. 1 on the Billboard Hot 100."),
+    (2004, "song", "\"Goodies\" by Ciara featuring Petey Pablo is No. 1 on the Billboard Hot 100."),
+    (2005, "song", "\"We Belong Together\" by Mariah Carey is No. 1 on the Billboard Hot 100."),
+    (2006, "song", "\"SexyBack\" by Justin Timberlake is No. 1 on the Billboard Hot 100."),
+    (2007, "song", "\"Big Girls Don't Cry\" by Fergie is No. 1 on the Billboard Hot 100."),
+    (2008, "song", "\"Whatever You Like\" by T.I. is No. 1 on the Billboard Hot 100."),
+    (2009, "song", "\"I Gotta Feeling\" by The Black Eyed Peas is No. 1 on the Billboard Hot 100."),
+    (2010, "song", "\"Love the Way You Lie\" by Eminem featuring Rihanna is No. 1 on the Billboard Hot 100."),
+    (2011, "song", "\"Moves Like Jagger\" by Maroon 5 featuring Christina Aguilera is No. 1 on the Billboard Hot 100."),
+    (2012, "song", "\"We Are Never Ever Getting Back Together\" by Taylor Swift is No. 1 on the Billboard Hot 100."),
+    (2013, "song", "\"Blurred Lines\" by Robin Thicke featuring T.I. and Pharrell is No. 1 on the Billboard Hot 100."),
+    (2014, "song", "\"Shake It Off\" by Taylor Swift is No. 1 on the Billboard Hot 100."),
+    (2015, "song", "\"Can't Feel My Face\" by The Weeknd is No. 1 on the Billboard Hot 100."),
+    (2016, "song", "\"Closer\" by The Chainsmokers featuring Halsey is No. 1 on the Billboard Hot 100."),
+    (2017, "song", "\"Despacito\" by Luis Fonsi and Daddy Yankee featuring Justin Bieber is No. 1 on the Billboard Hot 100."),
+    (2018, "song", "\"In My Feelings\" by Drake is No. 1 on the Billboard Hot 100."),
+    (2019, "song", "\"Truth Hurts\" by Lizzo is No. 1 on the Billboard Hot 100."),
+    (2020, "song", "\"Dynamite\" by BTS is No. 1 on the Billboard Hot 100."),
+    (2021, "song", "\"Butter\" by BTS is No. 1 on the Billboard Hot 100."),
+    (2022, "song", "\"As It Was\" by Harry Styles is No. 1 on the Billboard Hot 100."),
+    (2023, "song", "\"I Remember Everything\" by Zach Bryan featuring Kacey Musgraves is No. 1 on the Billboard Hot 100."),
+    (2024, "song", "\"A Bar Song (Tipsy)\" by Shaboozey is No. 1 on the Billboard Hot 100."),
+    (2025, "song", "\"Golden\" by Huntrix of KPop Demon Hunters is No. 1 on the Billboard Hot 100."),
+    (2026, "song", "\"Choosin' Texas\" by Ella Langley is No. 1 on the Billboard Hot 100."),
+    (1965, "movie", "The Sound of Music is the No. 1 movie at the U.S. box office."),
+    (1966, "movie", "How to Steal a Million is the No. 1 movie at the U.S. box office."),
+    (1967, "movie", "In the Heat of the Night is the No. 1 movie at the U.S. box office."),
+    (1968, "movie", "2001: A Space Odyssey is the No. 1 movie at the U.S. box office."),
+    (1969, "movie", "Daddy's Gone-A-Hunting is the No. 1 movie at the U.S. box office."),
+    (1970, "movie", "On a Clear Day You Can See Forever is the No. 1 movie at the U.S. box office."),
+    (1971, "movie", "Sweet Sweetback's Baadasssss Song is the No. 1 movie at the U.S. box office."),
+    (1972, "movie", "The Godfather is the No. 1 movie at the U.S. box office."),
+    (1973, "movie", "Lady Kung Fu is the No. 1 movie at the U.S. box office."),
+    (1974, "movie", "That's Entertainment! is the No. 1 movie at the U.S. box office."),
+    (1975, "movie", "Jaws is the No. 1 movie at the U.S. box office."),
+    (1976, "movie", "Survive! is the No. 1 movie at the U.S. box office."),
+    (1977, "movie", "Star Wars is the No. 1 movie at the U.S. box office."),
+    (1978, "movie", "Animal House is the No. 1 movie at the U.S. box office."),
+    (1979, "movie", "North Dallas Forty is the No. 1 movie at the U.S. box office."),
+    (1980, "movie", "Smokey and the Bandit II is the No. 1 movie at the U.S. box office."),
+    (1981, "movie", "Raiders of the Lost Ark is the No. 1 movie at the U.S. box office."),
+    (1982, "movie", "E.T. the Extra-Terrestrial is the No. 1 movie at the U.S. box office."),
+    (1983, "movie", "Mr. Mom is the No. 1 movie at the U.S. box office."),
+    (1984, "movie", "Tightrope is the No. 1 movie at the U.S. box office."),
+    (1985, "movie", "Back to the Future is the No. 1 movie at the U.S. box office."),
+    (1986, "movie", "Stand by Me is the No. 1 movie at the U.S. box office."),
+    (1987, "movie", "Stakeout is the No. 1 movie at the U.S. box office."),
+    (1988, "movie", "Moon over Parador is the No. 1 movie at the U.S. box office."),
+    (1989, "movie", "Uncle Buck is the No. 1 movie at the U.S. box office."),
+    (1990, "movie", "Ghost is the No. 1 movie at the U.S. box office."),
+    (1991, "movie", "Dead Again is the No. 1 movie at the U.S. box office."),
+    (1992, "movie", "Honeymoon in Vegas is the No. 1 movie at the U.S. box office."),
+    (1993, "movie", "The Fugitive is the No. 1 movie at the U.S. box office."),
+    (1994, "movie", "Forrest Gump is the No. 1 movie at the U.S. box office."),
+    (1995, "movie", "To Wong Foo, Thanks for Everything! Julie Newmar is the No. 1 movie at the U.S. box office."),
+    (1996, "movie", "Bulletproof is the No. 1 movie at the U.S. box office."),
+    (1997, "movie", "Fire Down Below is the No. 1 movie at the U.S. box office."),
+    (1998, "movie", "Rounders is the No. 1 movie at the U.S. box office."),
+    (1999, "movie", "Stigmata is the No. 1 movie at the U.S. box office."),
+    (2000, "movie", "The Watcher is the No. 1 movie at the U.S. box office."),
+    (2001, "movie", "The Musketeer is the No. 1 movie at the U.S. box office."),
+    (2002, "movie", "Swimfan is the No. 1 movie at the U.S. box office."),
+    (2003, "movie", "Dickie Roberts: Former Child Star is the No. 1 movie at the U.S. box office."),
+    (2004, "movie", "Resident Evil: Apocalypse is the No. 1 movie at the U.S. box office."),
+    (2005, "movie", "The Exorcism of Emily Rose is the No. 1 movie at the U.S. box office."),
+    (2006, "movie", "The Covenant is the No. 1 movie at the U.S. box office."),
+    (2007, "movie", "3:10 to Yuma is the No. 1 movie at the U.S. box office."),
+    (2008, "movie", "Bangkok Dangerous is the No. 1 movie at the U.S. box office."),
+    (2009, "movie", "I Can Do Bad All by Myself is the No. 1 movie at the U.S. box office."),
+    (2010, "movie", "Resident Evil: Afterlife is the No. 1 movie at the U.S. box office."),
+    (2011, "movie", "Contagion is the No. 1 movie at the U.S. box office."),
+    (2012, "movie", "The Possession is the No. 1 movie at the U.S. box office."),
+    (2013, "movie", "Riddick is the No. 1 movie at the U.S. box office."),
+    (2014, "movie", "Guardians of the Galaxy is the No. 1 movie at the U.S. box office."),
+    (2015, "movie", "The Perfect Guy is the No. 1 movie at the U.S. box office."),
+    (2016, "movie", "Sully is the No. 1 movie at the U.S. box office."),
+    (2017, "movie", "It is the No. 1 movie at the U.S. box office."),
+    (2018, "movie", "The Nun is the No. 1 movie at the U.S. box office."),
+    (2019, "movie", "It Chapter Two is the No. 1 movie at the U.S. box office."),
+    (2020, "movie", "Tenet is the No. 1 movie at the U.S. box office."),
+    (2021, "movie", "Shang-Chi and the Legend of the Ten Rings is the No. 1 movie at the U.S. box office."),
+    (2022, "movie", "Barbarian is the No. 1 movie at the U.S. box office."),
+    (2023, "movie", "The Nun II is the No. 1 movie at the U.S. box office."),
+    (2024, "movie", "Beetlejuice Beetlejuice is the No. 1 movie at the U.S. box office."),
+    (2025, "movie", "The Conjuring: Last Rites is the No. 1 movie at the U.S. box office."),
+    (2026, "movie", "Practical Magic 2 is the No. 1 movie at the U.S. box office."),
+    (1965, "book", "The Source by James Michener is the No. 1 fiction book on The New York Times best-seller list."),
+    (1966, "book", "Valley of the Dolls by Jacqueline Susann is the No. 1 fiction book on The New York Times best-seller list."),
+    (1967, "book", "The Arrangement by Elia Kazan is the No. 1 fiction book on The New York Times best-seller list."),
+    (1968, "book", "Airport by Arthur Hailey is the No. 1 fiction book on The New York Times best-seller list."),
+    (1969, "book", "The Love Machine by Jacqueline Susann is the No. 1 fiction book on The New York Times best-seller list."),
+    (1970, "book", "Love Story by Erich Segal is the No. 1 fiction book on The New York Times best-seller list."),
+    (1971, "book", "The Exorcist by William Peter Blatty is the No. 1 fiction book on The New York Times best-seller list."),
+    (1972, "book", "Jonathan Livingston Seagull by Richard Bach is the No. 1 fiction book on The New York Times best-seller list."),
+    (1973, "book", "Breakfast of Champions by Kurt Vonnegut is the No. 1 fiction book on The New York Times best-seller list."),
+    (1974, "book", "Tinker Tailor Soldier Spy by John le Carre is the No. 1 fiction book on The New York Times best-seller list."),
+    (1975, "book", "Ragtime by E. L. Doctorow is the No. 1 fiction book on The New York Times best-seller list."),
+    (1976, "book", "Trinity by Leon Uris is the No. 1 fiction book on The New York Times best-seller list."),
+    (1977, "book", "The Thorn Birds by Colleen McCullough is the No. 1 fiction book on The New York Times best-seller list."),
+    (1978, "book", "No New York Times best-seller list is printed: a newspaper strike has shut down the paper."),
+    (1979, "book", "Sophie's Choice by William Styron is the No. 1 fiction book on The New York Times best-seller list."),
+    (1980, "book", "Rage of Angels by Sidney Sheldon is the No. 1 fiction book on The New York Times best-seller list."),
+    (1981, "book", "Cujo by Stephen King is the No. 1 fiction book on The New York Times best-seller list."),
+    (1982, "book", "Different Seasons by Stephen King is the No. 1 fiction book on The New York Times best-seller list."),
+    (1983, "book", "The Name of the Rose by Umberto Eco is the No. 1 fiction book on The New York Times best-seller list."),
+    (1984, "book", "First Among Equals by Jeffrey Archer is the No. 1 fiction book on The New York Times best-seller list."),
+    (1985, "book", "Lucky by Jackie Collins is the No. 1 fiction book on The New York Times best-seller list."),
+    (1986, "book", "Red Storm Rising by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."),
+    (1987, "book", "Presumed Innocent by Scott Turow is the No. 1 fiction book on The New York Times best-seller list."),
+    (1988, "book", "The Cardinal of the Kremlin by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."),
+    (1989, "book", "Clear and Present Danger by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."),
+    (1990, "book", "Memories of Midnight by Sidney Sheldon is the No. 1 fiction book on The New York Times best-seller list."),
+    (1991, "book", "The Sum of All Fears by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."),
+    (1992, "book", "Gerald's Game by Stephen King is the No. 1 fiction book on The New York Times best-seller list."),
+    (1993, "book", "Without Remorse by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."),
+    (1994, "book", "Debt of Honor by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."),
+    (1995, "book", "From Potter's Field by Patricia Cornwell is the No. 1 fiction book on The New York Times best-seller list."),
+    (1996, "book", "Executive Orders by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."),
+    (1997, "book", "Cold Mountain by Charles Frazier is the No. 1 fiction book on The New York Times best-seller list."),
+    (1998, "book", "Rainbow Six by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."),
+    (1999, "book", "Black Notice by Patricia Cornwell is the No. 1 fiction book on The New York Times best-seller list."),
+    (2000, "book", "Winter Solstice by Rosamunde Pilcher is the No. 1 fiction book on The New York Times best-seller list."),
+    (2001, "book", "Valhalla Rising by Clive Cussler is the No. 1 fiction book on The New York Times best-seller list."),
+    (2002, "book", "Red Rabbit by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."),
+    (2003, "book", "The Teeth of the Tiger by Tom Clancy is the No. 1 fiction book on The New York Times best-seller list."),
+    (2004, "book", "The Da Vinci Code by Dan Brown is the No. 1 fiction book on The New York Times best-seller list."),
+    (2005, "book", "Chill Factor by Sandra Brown is the No. 1 fiction book on The New York Times best-seller list."),
+    (2006, "book", "Judge and Jury by James Patterson and Andrew Gross is the No. 1 fiction book on The New York Times best-seller list."),
+    (2007, "book", "A Thousand Splendid Suns by Khaled Hosseini is the No. 1 fiction book on The New York Times best-seller list."),
+    (2008, "book", "The Force Unleashed by Sean Williams is the No. 1 fiction book on The New York Times best-seller list."),
+    (2009, "book", "South of Broad by Pat Conroy is the No. 1 fiction book on The New York Times best-seller list."),
+    (2010, "book", "The Postcard Killers by James Patterson and Liza Marklund is the No. 1 fiction book on The New York Times best-seller list."),
+    (2011, "book", "The Omen Machine by Terry Goodkind is the No. 1 fiction book on The New York Times best-seller list."),
+    (2012, "book", "Fifty Shades of Grey by E. L. James is the No. 1 fiction book on The New York Times best-seller list."),
+    (2013, "book", "The Cuckoo's Calling by Robert Galbraith (J. K. Rowling) is the No. 1 fiction book on The New York Times best-seller list."),
+    (2014, "book", "Outlander by Diana Gabaldon is the No. 1 fiction book on The New York Times best-seller list."),
+    (2015, "book", "Friction by Sandra Brown is the No. 1 fiction book on The New York Times best-seller list."),
+    (2016, "book", "The Girl on the Train by Paula Hawkins is the No. 1 fiction book on The New York Times best-seller list."),
+    (2017, "book", "Seeing Red by Sandra Brown is the No. 1 fiction book on The New York Times best-seller list."),
+    (2018, "book", "Crazy Rich Asians by Kevin Kwan is the No. 1 fiction book on The New York Times best-seller list."),
+    (2019, "book", "Where the Crawdads Sing by Delia Owens is the No. 1 fiction book on The New York Times best-seller list."),
+    (2020, "book", "Royal by Danielle Steel is the No. 1 fiction book on The New York Times best-seller list."),
+    (2021, "book", "Bloodless by Douglas Preston and Lincoln Child is the No. 1 fiction book on The New York Times best-seller list."),
+    (2022, "book", "Where the Crawdads Sing by Delia Owens is the No. 1 fiction book on The New York Times best-seller list."),
+    (2023, "book", "Tom Lake by Ann Patchett is the No. 1 fiction book on The New York Times best-seller list."),
+    (2024, "book", "It Ends with Us by Colleen Hoover is the No. 1 fiction book on The New York Times best-seller list."),
+    (2025, "book", "Quicksilver by Callie Hart is the No. 1 fiction book on The New York Times best-seller list."),
+    (2026, "book", "Theo of Golden by Allen Levi is the No. 1 fiction book on The New York Times best-seller list."),
+    (1965, "tv", "Bonanza on NBC is the reigning top-rated show on U.S. TV after winning the 1964-65 season."),
+    (1966, "tv", "Bonanza on NBC is the reigning top-rated show on U.S. TV after winning the 1965-66 season."),
+    (1967, "tv", "Bonanza on NBC is the reigning top-rated show on U.S. TV after winning the 1966-67 season."),
+    (1968, "tv", "The Andy Griffith Show on CBS is the reigning top-rated show on U.S. TV after winning the 1967-68 season."),
+    (1969, "tv", "Rowan & Martin's Laugh-In on NBC is the reigning top-rated show on U.S. TV after winning the 1968-69 season."),
+    (1970, "tv", "Rowan & Martin's Laugh-In on NBC is the reigning top-rated show on U.S. TV after winning the 1969-70 season."),
+    (1971, "tv", "Marcus Welby, M.D. on ABC is the reigning top-rated show on U.S. TV after winning the 1970-71 season."),
+    (1972, "tv", "All in the Family on CBS is the reigning top-rated show on U.S. TV after winning the 1971-72 season."),
+    (1973, "tv", "All in the Family on CBS is the reigning top-rated show on U.S. TV after winning the 1972-73 season."),
+    (1974, "tv", "All in the Family on CBS is the reigning top-rated show on U.S. TV after winning the 1973-74 season."),
+    (1975, "tv", "All in the Family on CBS is the reigning top-rated show on U.S. TV after winning the 1974-75 season."),
+    (1976, "tv", "All in the Family on CBS is the reigning top-rated show on U.S. TV after winning the 1975-76 season."),
+    (1977, "tv", "Happy Days on ABC is the reigning top-rated show on U.S. TV after winning the 1976-77 season."),
+    (1978, "tv", "Laverne & Shirley on ABC is the reigning top-rated show on U.S. TV after winning the 1977-78 season."),
+    (1979, "tv", "Laverne & Shirley on ABC is the reigning top-rated show on U.S. TV after winning the 1978-79 season."),
+    (1980, "tv", "60 Minutes on CBS is the reigning top-rated show on U.S. TV after winning the 1979-80 season."),
+    (1981, "tv", "Dallas on CBS is the reigning top-rated show on U.S. TV after winning the 1980-81 season."),
+    (1982, "tv", "Dallas on CBS is the reigning top-rated show on U.S. TV after winning the 1981-82 season."),
+    (1983, "tv", "60 Minutes on CBS is the reigning top-rated show on U.S. TV after winning the 1982-83 season."),
+    (1984, "tv", "Dallas on CBS is the reigning top-rated show on U.S. TV after winning the 1983-84 season."),
+    (1985, "tv", "Dynasty on ABC is the reigning top-rated show on U.S. TV after winning the 1984-85 season."),
+    (1986, "tv", "The Cosby Show on NBC is the reigning top-rated show on U.S. TV after winning the 1985-86 season."),
+    (1987, "tv", "The Cosby Show on NBC is the reigning top-rated show on U.S. TV after winning the 1986-87 season."),
+    (1988, "tv", "The Cosby Show on NBC is the reigning top-rated show on U.S. TV after winning the 1987-88 season."),
+    (1989, "tv", "The Cosby Show on NBC is the reigning top-rated show on U.S. TV after winning the 1988-89 season."),
+    (1990, "tv", "The Cosby Show on NBC and Roseanne on ABC share the crown as top-rated U.S. TV shows of the 1989-90 season just ended."),
+    (1991, "tv", "Cheers on NBC is the reigning top-rated show on U.S. TV after winning the 1990-91 season."),
+    (1992, "tv", "60 Minutes on CBS is the reigning top-rated show on U.S. TV after winning the 1991-92 season."),
+    (1993, "tv", "60 Minutes on CBS is the reigning top-rated show on U.S. TV after winning the 1992-93 season."),
+    (1994, "tv", "60 Minutes on CBS is the reigning top-rated show on U.S. TV after winning the 1993-94 season."),
+    (1995, "tv", "Seinfeld on NBC is the reigning top-rated show on U.S. TV after winning the 1994-95 season."),
+    (1996, "tv", "ER on NBC is the reigning top-rated show on U.S. TV after winning the 1995-96 season."),
+    (1997, "tv", "ER on NBC is the reigning top-rated show on U.S. TV after winning the 1996-97 season."),
+    (1998, "tv", "Seinfeld on NBC is the reigning top-rated show on U.S. TV after winning the 1997-98 season."),
+    (1999, "tv", "ER on NBC is the reigning top-rated show on U.S. TV after winning the 1998-99 season."),
+    (2000, "tv", "Who Wants to Be a Millionaire on ABC is the reigning top-rated show on U.S. TV after winning the 1999-2000 season."),
+    (2001, "tv", "Survivor on CBS is the reigning top-rated show on U.S. TV after winning the 2000-01 season."),
+    (2002, "tv", "Friends on NBC is the reigning top-rated show on U.S. TV after winning the 2001-02 season."),
+    (2003, "tv", "CSI: Crime Scene Investigation on CBS is the reigning top-rated show on U.S. TV after winning the 2002-03 season."),
+    (2004, "tv", "CSI: Crime Scene Investigation on CBS is the reigning top-rated show on U.S. TV after winning the 2003-04 season."),
+    (2005, "tv", "CSI: Crime Scene Investigation on CBS is the reigning top-rated show on U.S. TV after winning the 2004-05 season."),
+    (2006, "tv", "American Idol on FOX is the reigning top-rated show on U.S. TV after winning the 2005-06 season."),
+    (2007, "tv", "American Idol on FOX is the reigning top-rated show on U.S. TV after winning the 2006-07 season."),
+    (2008, "tv", "American Idol on FOX is the reigning top-rated show on U.S. TV after winning the 2007-08 season."),
+    (2009, "tv", "American Idol on FOX is the reigning top-rated show on U.S. TV after winning the 2008-09 season."),
+    (2010, "tv", "American Idol on FOX is the reigning top-rated show on U.S. TV after winning the 2009-10 season."),
+    (2011, "tv", "American Idol on FOX is the reigning top-rated show on U.S. TV after winning the 2010-11 season."),
+    (2012, "tv", "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2011-12 season."),
+    (2013, "tv", "NCIS on CBS is the reigning top-rated show on U.S. TV after winning the 2012-13 season."),
+    (2014, "tv", "Sunday Night Football on NBC and NCIS on CBS share the crown as top-rated U.S. TV shows of the 2013-14 season just ended."),
+    (2015, "tv", "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2014-15 season."),
+    (2016, "tv", "NCIS on CBS is the reigning top-rated show on U.S. TV after winning the 2015-16 season."),
+    (2017, "tv", "The Big Bang Theory on CBS is the reigning top-rated show on U.S. TV after winning the 2016-17 season."),
+    (2018, "tv", "The Big Bang Theory on CBS is the reigning top-rated show on U.S. TV after winning the 2017-18 season."),
+    (2019, "tv", "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2018-19 season."),
+    (2020, "tv", "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2019-20 season."),
+    (2021, "tv", "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2020-21 season."),
+    (2022, "tv", "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2021-22 season."),
+    (2023, "tv", "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2022-23 season."),
+    (2024, "tv", "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2023-24 season."),
+    (2025, "tv", "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2024-25 season."),
+    (2026, "tv", "Sunday Night Football on NBC is the reigning top-rated show on U.S. TV after winning the 2025-26 season."),
+]
+
+# Soft seasonal palette: spring blossom for May, autumn rust for September.
+DATES = {
+    "may21": {"label": "MAY 21", "facts": MAY_21, "bg": "#f2a7bd", "fg": "#4a1a2c"},
+    "sep7": {"label": "SEP 7", "facts": SEP_7, "bg": "#a9542e", "fg": "#fbecd3"},
+}
+
+KINDS = {
+    "event": ("ON THIS DAY", "#f3e3c3"),
+    "born": ("BORN", "#f6d6b8"),
+    "died": ("DIED", "#d9cbb8"),
+    "song": ("NO. 1 SONG", "#f4c7d3"),
+    "movie": ("NO. 1 MOVIE", "#f1d49a"),
+    "book": ("NO. 1 BOOK", "#d9e6c8"),
+    "tv": ("TOP TV SHOW", "#dccfee"),
+}
+
+BODY_COLOR = "#fff6ea"
+
+CACHE_KEY = "two_day_trivia_pass"
+CACHE_TTL = 60 * 60 * 24 * 90
+
+def fonts():
+    if canvas.is2x():
+        return "terminus-16", "terminus-12", "terminus-16"
+    return "tb-8", "tom-thumb", "tb-8"
+
+HEADER_FONT, TAG_FONT, BODY_FONT = fonts()
+
+def gcd(a, b):
+    for _ in range(64):
+        if b == 0:
+            break
+        a, b = b, a % b
+    return a
+
+def stride_for(n):
+    # A step that is coprime with n visits every index once per n passes,
+    # while jumping around so neighbouring years don't show back to back.
+    s = (n * 2) // 5 + 1
+    for _ in range(n):
+        if gcd(s, n) == 1:
+            return s
+        s += 1
+    return 1
+
+def next_date(which):
+    # Remember which date was shown last and flip to the other one, so the
+    # display alternates even if a render is ever skipped.
+    if which != "both":
+        return which
+    last = cache.get(CACHE_KEY + "_last")
+    if last == "may21":
+        key = "sep7"
+    elif last == "sep7":
+        key = "may21"
+    else:
+        key = "may21" if (time.now().unix // 600) % 2 == 0 else "sep7"
+    cache.set(CACHE_KEY + "_last", key, ttl_seconds = CACHE_TTL)
+    return key
+
+def next_index(key):
+    # Each date keeps its own counter, so every one of its facts is shown
+    # once before any repeats. If the cache is empty (first run, server
+    # restart), start from a time-based position instead of the beginning.
+    counter_key = CACHE_KEY + "_" + key
+    stored = cache.get(counter_key)
+    if stored != None and stored.isdigit():
+        k = int(stored)
+    else:
+        k = time.now().unix // 600
+    cache.set(counter_key, str(k + 1), ttl_seconds = CACHE_TTL)
+    return k
+
+def parse_facts(entries):
+    # Keep only well-formed facts with a kind the app knows how to label.
+    facts = []
+    if type(entries) != "list":
+        return facts
+    for f in entries:
+        if type(f) != "dict":
+            continue
+        year, kind, text = f.get("year"), f.get("kind"), f.get("text")
+        if type(year) == "float" and year == int(year):
+            year = int(year)
+        if type(year) != "int" or kind not in KINDS or type(text) != "string" or not text:
+            continue
+        facts.append((year, kind, text))
+    return facts
+
+def load_facts():
+    # Returns {date key: [facts]}, preferring the hosted file and falling back
+    # to the built-in lists per date. http.get caches the file for FACTS_TTL.
+    facts = {key: DATES[key]["facts"] for key in DATES}
+
+    # The host rejects Go's default User-Agent, so identify the app instead.
+    resp = http.get(FACTS_URL, headers = {"User-Agent": "TwoDayTrivia/1.0 (Tronbyt app)"}, ttl_seconds = FACTS_TTL)
+    if resp.status_code != 200:
+        return facts
+    data = json.decode(resp.body(), None)
+    if type(data) != "dict" or type(data.get("dates")) != "dict":
+        return facts
+    for key in DATES:
+        date = data["dates"].get(key)
+        hosted = parse_facts(date.get("facts")) if type(date) == "dict" else []
+        if hosted:
+            facts[key] = hosted
+    return facts
+
+def pick_fact(which):
+    key = next_date(which)
+    facts = load_facts()[key]
+    n = len(facts)
+    k = next_index(key)
+    return key, facts[(k * stride_for(n)) % n]
+
+def header(date, year):
+    return render.Box(
+        width = WIDTH,
+        height = 10 * SCALE,
+        color = date["bg"],
+        child = render.Padding(
+            pad = (2 * SCALE, 0, 2 * SCALE, 0),
+            child = render.Row(
+                expanded = True,
+                main_align = "space_between",
+                cross_align = "center",
+                children = [
+                    render.Text(date["label"], font = HEADER_FONT, color = date["fg"]),
+                    render.Text(str(year), font = HEADER_FONT, color = date["fg"]),
+                ],
+            ),
+        ),
+    )
+
+def tag(kind):
+    label, color = KINDS[kind]
+    return render.Row(
+        expanded = True,
+        main_align = "center",
+        children = [render.Text(label, font = TAG_FONT, color = color)],
+    )
+
+def body(text):
+    if is_square():
+        # Square panels have room to wrap the fact and scroll it upward.
+        return render.Marquee(
+            height = HEIGHT - 20,
+            scroll_direction = "vertical",
+            offset_start = HEIGHT - 20,
+            child = render.WrappedText(text, font = BODY_FONT, width = WIDTH - 2, align = "center", color = BODY_COLOR),
+        )
+    return render.Marquee(
+        width = WIDTH,
+        offset_start = WIDTH,
+        child = render.Text(text, font = BODY_FONT, color = BODY_COLOR),
+    )
+
+def main(config):
+    which = config.get("dates", "both")
+    if which not in ("both", "may21", "sep7"):
+        which = "both"
+
+    key, fact = pick_fact(which)
+    year, kind, text = fact
+
+    return render.Root(
+        delay = 50 // SCALE,
+        show_full_animation = True,
+        child = render.Column(
+            expanded = True,
+            main_align = "space_between",
+            cross_align = "center",
+            children = [
+                header(DATES[key], year),
+                tag(kind),
+                body(text),
+            ],
+        ),
+    )
+
+def get_schema():
+    return schema.Schema(
+        version = "1",
+        fields = [
+            schema.Dropdown(
+                id = "dates",
+                name = "Dates",
+                desc = "Which date's trivia to show.",
+                icon = "calendarDays",
+                default = "both",
+                options = [
+                    schema.Option(display = "Alternate May 21 and September 7", value = "both"),
+                    schema.Option(display = "May 21 only", value = "may21"),
+                    schema.Option(display = "September 7 only", value = "sep7"),
+                ],
+            ),
+        ],
+    )

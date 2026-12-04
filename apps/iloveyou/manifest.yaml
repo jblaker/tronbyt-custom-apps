@@ -1,0 +1,17 @@
+---
+id: i-love-you
+name: I Love You
+summary: I Love You in 50 languages
+desc: Shows "I love you" in 50 languages, one at a time, with a phonetic guide to saying each one. Languages written in other scripts are shown in their common romanized form.
+author: Niki Blaker
+fileName: i_love_you.star
+packageName: iloveyou
+recommendedInterval: 5
+supports2x: true
+supports64x64: true
+category: entertainment
+tags:
+  - language
+  - love
+  - education
+published: '2026-11-03T00:00:00Z'

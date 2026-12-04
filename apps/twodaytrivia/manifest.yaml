@@ -1,0 +1,17 @@
+---
+id: two-day-trivia
+name: Two Day Trivia
+summary: Trivia from May 21 & Sep 7
+desc: Scrolls history from May 21 and September 7, from famous events to birthdays. Alternates between the two dates and shows every fact, in a shuffled order, before repeating.
+author: Niki Blaker
+fileName: two_day_trivia.star
+packageName: twodaytrivia
+recommendedInterval: 1
+supports2x: true
+supports64x64: true
+category: entertainment
+tags:
+  - history
+  - trivia
+  - education
+published: '2026-11-03T00:00:00Z'
